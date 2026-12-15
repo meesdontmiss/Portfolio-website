@@ -7,8 +7,9 @@ function createParticles() {
   mask.height = 820;
   const brush = mask.getContext("2d");
   brush.translate(415, 407);
-  brush.rotate(Math.PI / 6);
-  brush.lineWidth = 29;
+  brush.rotate(-0.18);
+  brush.transform(1, 0, -0.26, 1, 0, 0);
+  brush.lineWidth = 31;
   brush.lineCap = "round";
   for (const offset of [-47, 0, 47]) {
     const radius = 122 + offset;
@@ -60,33 +61,57 @@ export default function Monogram() {
     let last = 0;
     const start = performance.now();
     let cursor = null;
+    let pointerStrength = 0;
+    let hovered = false;
+    let pulse = null;
     const gradient = ctx.createLinearGradient(102, 250, 726, 562);
-    gradient.addColorStop(0, "#4522a1");
-    gradient.addColorStop(0.32, "#802ba6");
-    gradient.addColorStop(0.66, "#c33d68");
-    gradient.addColorStop(1, "#ff612d");
+    gradient.addColorStop(0, "#5c81ff");
+    gradient.addColorStop(0.36, "#46cfff");
+    gradient.addColorStop(0.74, "#53edc7");
+    gradient.addColorStop(1, "#bcff97");
     function draw(time) {
       const t = reduced.matches ? 0 : (time - start) / 1000;
-      const scatter = reduced.matches ? 0 : Math.max(0, 1 - t / 1.2) ** 3;
+      const scroll = Math.min(
+        1,
+        Math.max(0, scrollY / canvas.parentElement.offsetHeight),
+      );
+      const scatter = reduced.matches
+        ? 0
+        : Math.max(0, 1 - t / 1.3) ** 3 + scroll ** 2 * 1.1;
+      pointerStrength += ((hovered ? 1 : 0) - pointerStrength) * 0.23;
+      if (pulse && time - pulse.time > 1000) pulse = null;
       ctx.clearRect(0, 0, 820, 820);
       ctx.fillStyle = gradient;
       for (const dot of dots) {
         const wave = Math.sin(dot.x * 0.013 + dot.y * 0.008 - t * 1.75);
-        const drift = dot.dust ? 14 : 2;
+        const drift = dot.dust ? 18 : 3.5;
         let x = dot.x + wave * drift + scatter * 175 * Math.sin(dot.phase);
         let y =
           dot.y +
           drift * Math.cos(dot.x * 0.01 + t + (dot.dust ? dot.phase : 0)) +
           scatter * 165 * Math.cos(dot.phase);
-        if (cursor) {
+        if (cursor && pointerStrength > 0.002 && !reduced.matches) {
           const dx = x - cursor.x,
             dy = y - cursor.y;
-          const influence = Math.exp(-(dx * dx + dy * dy) / 3800);
-          x += dx * influence * 0.86;
-          y += dy * influence * 0.86;
+          const influence =
+            Math.exp(-(dx * dx + dy * dy) / 5400) * pointerStrength;
+          x += dx * influence * 1.12;
+          y += dy * influence * 1.12;
+        }
+        if (pulse && !reduced.matches) {
+          const elapsed = (time - pulse.time) / 1000;
+          const dx = x - pulse.x,
+            dy = y - pulse.y;
+          const distance = Math.hypot(dx, dy) || 1;
+          const force =
+            Math.exp(-(((distance - elapsed * 760) / 45) ** 2)) *
+            (1 - elapsed) *
+            44;
+          x += (dx * force) / distance;
+          y += (dy * force) / distance;
         }
         if (dot.dust) {
-          ctx.fillStyle = dot.phase < 3.5 ? "#fc663e" : "#a22b76";
+          ctx.fillStyle = dot.phase < 3.5 ? "#61ffd3" : "#4aaaff";
           ctx.globalAlpha = 0.48 + 0.38 * Math.sin(t + dot.phase);
         }
         ctx.beginPath();
@@ -120,20 +145,29 @@ export default function Monogram() {
       visible = entry.isIntersecting;
       refresh();
     });
-    function move(event) {
-      if (reduced.matches || event.pointerType === "touch") return;
+    function position(event) {
       const rect = canvas.getBoundingClientRect();
-      cursor = {
+      return {
         x: ((event.clientX - rect.left) * 820) / rect.width,
         y: ((event.clientY - rect.top) * 820) / rect.height,
       };
     }
+    function move(event) {
+      if (reduced.matches || event.pointerType === "touch") return;
+      cursor = position(event);
+      hovered = true;
+    }
+    function ripple(event) {
+      if (!reduced.matches)
+        pulse = { ...position(event), time: performance.now() };
+    }
     const leave = () => {
-      cursor = null;
+      hovered = false;
     };
     resize.observe(canvas);
     visibility.observe(canvas);
     canvas.addEventListener("pointermove", move);
+    canvas.addEventListener("pointerdown", ripple);
     canvas.addEventListener("pointerleave", leave);
     reduced.addEventListener("change", refresh);
     document.addEventListener("visibilitychange", refresh);
@@ -142,6 +176,7 @@ export default function Monogram() {
       resize.disconnect();
       visibility.disconnect();
       canvas.removeEventListener("pointermove", move);
+      canvas.removeEventListener("pointerdown", ripple);
       canvas.removeEventListener("pointerleave", leave);
       reduced.removeEventListener("change", refresh);
       document.removeEventListener("visibilitychange", refresh);

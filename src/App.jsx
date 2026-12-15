@@ -4,6 +4,7 @@ import {
   ArrowUp,
   ArrowUpRight,
   AudioLines,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Menu,
@@ -20,8 +21,8 @@ const imagePath = (id) => "/work/" + id + ".webp";
 const matchProject = () =>
   projects.find((project) => location.hash === "#project-" + project.id);
 const navigation = [
-  ["Portfolio", "#work"],
   ["About", "#about"],
+  ["Portfolio", "#work"],
   ["Projects", "#projects"],
   ["Experience", "#experience"],
   ["Résumé", resume],
@@ -35,42 +36,173 @@ function Signature() {
   );
 }
 
+function Roll({ children }) {
+  return (
+    <span className="roll">
+      <span>
+        {children}
+        <span aria-hidden="true">{children}</span>
+      </span>
+    </span>
+  );
+}
+
 function Header() {
   const [open, setOpen] = useState(false);
+  const [flyout, setFlyout] = useState(false);
+  const [preview, setPreview] = useState(projects[0]);
   const [scrolled, setScrolled] = useState(false);
+  const nav = useRef(null);
+  const menuButton = useRef(null);
+  const projectButton = useRef(null);
+  const dismiss = () => {
+    setOpen(false);
+    setFlyout(false);
+  };
   useEffect(() => {
-    const onScroll = () => setScrolled(scrollY > innerHeight * 0.55);
-    const escape = (event) => {
-      if (event.key === "Escape") setOpen(false);
+    const onScroll = () => setScrolled(scrollY > innerHeight * 0.48);
+    const onKey = (event) => {
+      if (event.key !== "Escape") return;
+      if (menuButton.current.getAttribute("aria-expanded") === "true")
+        menuButton.current.focus();
+      if (projectButton.current.getAttribute("aria-expanded") === "true")
+        projectButton.current.focus();
+      dismiss();
     };
+    const outside = (event) => {
+      if (!nav.current.contains(event.target)) dismiss();
+    };
+    const mobile = matchMedia("(max-width:760px)");
     onScroll();
+    mobile.addEventListener("change", dismiss);
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("keydown", escape);
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", outside);
     return () => {
+      mobile.removeEventListener("change", dismiss);
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("keydown", escape);
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", outside);
     };
   }, []);
+  function highlight(event) {
+    const el = event.currentTarget;
+    nav.current.style.setProperty("--highlight-x", el.offsetLeft + "px");
+    nav.current.style.setProperty("--highlight-width", el.offsetWidth + "px");
+    nav.current.style.setProperty("--highlight-opacity", 1);
+  }
+  function clearHighlight() {
+    nav.current.style.setProperty("--highlight-opacity", 0);
+  }
   return (
     <header className={scrolled ? "scrolled" : ""}>
       <div className="mobile-logo">
         <Signature />
       </div>
-      <nav className={open ? "expanded" : ""} aria-label="Main navigation">
+      <div className="veil" data-open={open} aria-hidden="true" />
+      <nav
+        ref={nav}
+        className={open ? "expanded" : ""}
+        aria-label="Main navigation"
+        onClick={(e) => {
+          if (e.target.closest("a")) {
+            dismiss();
+            clearHighlight();
+          }
+        }}
+        onBlur={(e) => {
+          if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) {
+            dismiss();
+            clearHighlight();
+          }
+        }}
+        onPointerLeave={() => {
+          if (!nav.current.querySelector(".flyout:focus-within"))
+            setFlyout(false);
+          clearHighlight();
+        }}
+      >
         <Signature />
-        <div className="links" id="navigation" onClick={() => setOpen(false)}>
+        <div className="links" id="navigation">
+          <span className="highlight" aria-hidden="true" />
           {navigation.map(([name, url]) => (
-            <a key={name} href={url}>
-              {name}
-              {url === resume && <ArrowUpRight size={13} />}
-            </a>
+            <div
+              key={name}
+              className="nav-entry"
+              onFocus={(e) => {
+                highlight(e);
+                if (url !== "#projects") setFlyout(false);
+              }}
+              onPointerEnter={(e) => {
+                if (e.pointerType === "mouse") {
+                  highlight(e);
+                  setFlyout(
+                    url === "#projects" &&
+                      !e.target.closest(".picker") &&
+                      !matchMedia("(max-width:760px)").matches,
+                  );
+                }
+              }}
+            >
+              <a href={url}>
+                <Roll>{name}</Roll>
+                {url === resume && <ArrowUpRight size={13} />}
+              </a>
+              {url === "#projects" && (
+                <>
+                  <button
+                    ref={projectButton}
+                    className="picker"
+                    aria-controls="picker"
+                    aria-expanded={flyout}
+                    aria-label="Project menu"
+                    onClick={() => setFlyout(!flyout)}
+                  >
+                    <ChevronDown size={14} />
+                  </button>
+                  <div
+                    id="picker"
+                    className="flyout"
+                    inert={!flyout}
+                    data-open={flyout}
+                  >
+                    <div className="project-picker">
+                      {projects.map((project) => (
+                        <a
+                          key={project.id}
+                          href={"#project-" + project.id}
+                          onPointerEnter={() => setPreview(project)}
+                          onFocus={() => setPreview(project)}
+                        >
+                          <project.Icon size={18} />
+                          {project.name}
+                          <ArrowUpRight size={15} />
+                        </a>
+                      ))}
+                    </div>
+                    <figure key={preview.id}>
+                      <img src={imagePath(preview.id)} alt="" />
+                      <figcaption>{preview.type}</figcaption>
+                    </figure>
+                  </div>
+                </>
+              )}
+            </div>
           ))}
-          <a className="contact-link" href="#contact">
-            Get in touch
+          <a
+            className="contact-link"
+            href="#contact"
+            onPointerEnter={() => {
+              clearHighlight();
+              setFlyout(false);
+            }}
+          >
+            <Roll>Get in touch</Roll>
           </a>
         </div>
         <button
           className="menu"
+          ref={menuButton}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           aria-controls="navigation"
@@ -82,14 +214,65 @@ function Header() {
     </header>
   );
 }
+
 function Action({ href, children }) {
   return (
     <a className="action" href={href}>
-      <span>{children}</span>
+      <span className="action-label">
+        <Roll>{children}</Roll>
+      </span>
       <i>
         <ArrowRight size={18} />
       </i>
     </a>
+  );
+}
+
+function RevealText({ children }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const node = ref.current;
+    const words = Array.from(node.children);
+    let frame;
+    function paint() {
+      const rect = node.getBoundingClientRect();
+      const progress =
+        (innerHeight * 0.94 - rect.top) / (innerHeight * 0.28 + rect.height);
+      for (let i = 0; i < words.length; i++) {
+        const state = (words.length + 5) * progress - i;
+        const phase =
+          state > 5
+            ? "read"
+            : state > 2
+              ? "bright"
+              : state > 0
+                ? "accent"
+                : "waiting";
+        if (words[i].dataset.phase !== phase) words[i].dataset.phase = phase;
+      }
+    }
+    function schedule() {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(paint);
+    }
+    paint();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, []);
+  return (
+    <p ref={ref} className="reading">
+      {children.split(" ").map((word, i) => (
+        <React.Fragment key={i}>
+          {i > 0 && " "}
+          <span>{word}</span>
+        </React.Fragment>
+      ))}
+    </p>
   );
 }
 
@@ -110,13 +293,36 @@ function ProjectDialog({ project, onClose }) {
       previous?.focus({ preventScroll: true });
     };
   }, []);
+  function requestClose(event) {
+    event?.preventDefault();
+    const element = dialog.current;
+    if (element.classList.contains("closing")) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      onClose();
+      return;
+    }
+    element.classList.add("closing");
+    const exit = element.animate(
+      [
+        { opacity: 1, transform: "translateY(0)" },
+        { opacity: 0, transform: "translateY(16px)" },
+      ],
+      { duration: 160, easing: "ease-in", fill: "both" },
+    );
+    exit.finished.then(
+      () => {
+        if (element.open) onClose();
+      },
+      () => {},
+    );
+  }
   return (
     <dialog
       ref={dialog}
       aria-labelledby="case-heading"
-      onCancel={onClose}
+      onCancel={requestClose}
       onClick={(e) => {
-        if (e.target === dialog.current) onClose();
+        if (e.target === dialog.current) requestClose(e);
       }}
       onKeyDown={(e) => {
         if (gallery.length > 1 && ["ArrowLeft", "ArrowRight"].includes(e.key))
@@ -129,7 +335,7 @@ function ProjectDialog({ project, onClose }) {
           <button
             className="circle"
             aria-label="Close project"
-            onClick={onClose}
+            onClick={requestClose}
           >
             <X />
           </button>
@@ -143,7 +349,11 @@ function ProjectDialog({ project, onClose }) {
           </div>
         )}
         <figure>
-          <img src={imagePath(gallery[slide][0])} alt={gallery[slide][1]} />
+          <img
+            key={slide}
+            src={imagePath(gallery[slide][0])}
+            alt={gallery[slide][1]}
+          />
           <figcaption>
             <span>{gallery[slide][1]}</span>
             {gallery.length > 1 && (
@@ -185,10 +395,32 @@ function ProjectDialog({ project, onClose }) {
 }
 
 function Portfolio() {
-  const [index, setIndex] = useState(0);
+  const [{ position, from }, setSlide] = useState({ position: 0, from: 0 });
+  const count = projects.length;
+  const index = ((position % count) + count) % count;
+  // Keep adjacent slides one step away, including the last-to-first boundary.
+  function nearestSlot(i, center = position) {
+    return i + count * Math.round((center - i) / count);
+  }
+  function select(i) {
+    if (index !== i) setSlide({ position: nearestSlot(i), from: position });
+  }
+  const touch = useRef(null);
+  function touchEnd(event) {
+    const start = touch.current;
+    touch.current = null;
+    if (!start || event.changedTouches.length !== 1) return;
+    const dx = event.changedTouches[0].clientX - start.clientX;
+    const dy = event.changedTouches[0].clientY - start.clientY;
+    if (Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 1.5)
+      step(dx < 0 ? 1 : -1);
+  }
   const project = projects[index];
   const step = (delta) =>
-    setIndex((n) => (n + delta + projects.length) % projects.length);
+    setSlide(({ position }) => ({
+      position: position + delta,
+      from: position,
+    }));
   return (
     <section id="work" className="portfolio">
       <div className="container portfolio-title">
@@ -206,13 +438,17 @@ function Portfolio() {
             key={id}
             className={"brand " + id}
             href={"#project-" + id}
-            onFocus={() => setIndex(i)}
-            onPointerEnter={(event) => {
-              if (event.pointerType === "mouse") setIndex(i);
+            onClick={() => select(i)}
+            onPointerMove={(event) => {
+              if (
+                event.pointerType === "mouse" &&
+                (event.movementX || event.movementY)
+              )
+                select(i);
             }}
           >
             <Icon aria-hidden="true" strokeWidth={2.4} />
-            {name}
+            <Roll>{name}</Roll>
           </a>
         ))}
       </div>
@@ -236,28 +472,70 @@ function Portfolio() {
             </button>
           </div>
         </div>
-        <article className="feature" key={project.id} aria-live="polite">
-          <div className="feature-copy">
-            <p className="label">
-              {project.name} / {project.type}
-            </p>
-            <h3>{project.headline}</h3>
-            <p>{project.summary}</p>
-            <a href={"#project-" + project.id}>
-              {project.id === "soundlab"
-                ? "Play the instrument"
-                : "Explore project"}{" "}
-              <ArrowUpRight size={18} />
-            </a>
-          </div>
-          <a
-            className={"project-screen " + project.id}
-            href={"#project-" + project.id}
-            aria-label={"Open " + project.name}
+        <div
+          className="slides"
+          onTouchStart={(e) => {
+            touch.current = e.touches.length === 1 ? e.touches[0] : null;
+          }}
+          onTouchEnd={touchEnd}
+          onTouchCancel={() => {
+            touch.current = null;
+          }}
+        >
+          <div
+            className="track"
+            style={{ transform: "translateX(" + -position * 100 + "%)" }}
           >
-            <img alt={project.alt} src={imagePath(project.id)} />
-          </a>
-        </article>
+            {projects.map((project, i) => (
+              <article
+                className="feature"
+                key={project.id}
+                style={{
+                  transform:
+                    "translateX(" +
+                    (nearestSlot(i, (position + from) / 2) - i) * 100 +
+                    "%)",
+                }}
+                inert={i !== index}
+                aria-hidden={i !== index}
+              >
+                <div className="feature-copy">
+                  <p className="label">
+                    {project.name} / {project.type}
+                  </p>
+                  <h3>{project.headline}</h3>
+                  <p>{project.summary}</p>
+                  <a href={"#project-" + project.id}>
+                    {project.id === "soundlab"
+                      ? "Play the instrument"
+                      : "Explore project"}{" "}
+                    <ArrowUpRight size={18} />
+                  </a>
+                </div>
+                <a
+                  className={"project-screen " + project.id}
+                  href={"#project-" + project.id}
+                  aria-label={"Open " + project.name}
+                >
+                  <img alt={project.alt} src={imagePath(project.id)} />
+                </a>
+              </article>
+            ))}
+          </div>
+        </div>
+        <div className="pagination" aria-label="Select a project">
+          {projects.map((item, i) => (
+            <button
+              key={item.id}
+              aria-label={"Show " + item.name}
+              aria-pressed={index === i}
+              onClick={() => select(i)}
+            />
+          ))}
+          <span className="sr-only" aria-live="polite">
+            {project.name}
+          </span>
+        </div>
       </div>
     </section>
   );
@@ -265,9 +543,12 @@ function Portfolio() {
 
 export default function App() {
   const [active, setActive] = useState(matchProject);
+  const previousSection = useRef(matchProject() ? "#work" : location.hash);
   useEffect(() => {
     function sync() {
-      setActive(matchProject());
+      const next = matchProject();
+      if (!next) previousSection.current = location.hash;
+      setActive(next);
     }
     window.addEventListener("hashchange", sync);
     return () => window.removeEventListener("hashchange", sync);
@@ -276,7 +557,7 @@ export default function App() {
     history.replaceState(
       null,
       "",
-      location.pathname + location.search + "#work",
+      location.pathname + location.search + previousSection.current,
     );
     setActive(undefined);
   }
@@ -290,9 +571,12 @@ export default function App() {
         <section className="hero" id="home">
           <div className="hero-copy">
             <h1>
-              Misael De Jesus.
-              <br />
-              Product engineer.
+              <span className="line">
+                <span>Misael De Jesus.</span>
+              </span>{" "}
+              <span className="line">
+                <span>Product engineer.</span>
+              </span>
             </h1>
             <p>
               I’m a Chicago-based developer building web apps, from a game
@@ -304,15 +588,14 @@ export default function App() {
         </section>
         <div className="body-grid">
           <section className="about container" id="about">
-            <p>
-              <span className="initial">I</span> started with a question from my
-              own music sessions. Could I shape a sound, play it, and export it
-              without switching tools?
-            </p>
-            <p>
-              That became <a href="#project-soundlab">SoundLab</a>. Try a patch,
-              turn up the brightness, and play the same note again.
-            </p>
+            <RevealText>
+              I started with a question from my own music sessions. Could I
+              shape a sound, play it, and export it without switching tools?
+            </RevealText>
+            <RevealText>
+              That became SoundLab. Try a patch, turn up the brightness, and
+              play the same note again.
+            </RevealText>
             <a className="outline" href="#project-soundlab">
               Play SoundLab <AudioLines size={16} />
             </a>
