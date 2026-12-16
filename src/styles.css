@@ -327,7 +327,7 @@ nav {
     var(--base);
   position: relative;
   isolation: isolate;
-  overflow: hidden;
+  overflow: clip;
   display: flex;
   align-items: center;
   padding: 4vh 5vw 0;
