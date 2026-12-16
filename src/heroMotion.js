@@ -18,6 +18,7 @@ export function mountHero(hero, canvas, field, onChange, onPause) {
   const fx = field.getContext("2d");
   const plate = surface();
   const ink = plate.getContext("2d");
+  let fieldPainted=false, plateImage=null, plateFront=0;
   const media = matchMedia("(prefers-reduced-motion: reduce)");
   const rand = randomStream(52);
   const dust = Array.from({length:410}, () => {
@@ -117,7 +118,8 @@ export function mountHero(hero, canvas, field, onChange, onPause) {
   }
 
   function pointer(e) {
-    if(media.matches || !visible || e.target.closest?.(".art-switch")) {
+    if(media.matches || !visible) return;
+    if(e.target.closest?.(".art-switch")) {
       leave();
       return;
     }
@@ -127,7 +129,11 @@ export function mountHero(hero, canvas, field, onChange, onPause) {
     over=tx>=0 && ty>=0 && tx<=width && ty<=height;
     wake();
   }
-  function leave() { over=false; wake(); }
+  function leave() {
+    if(!over) return;
+    over=false;
+    wake();
+  }
   function updateScroll() {
     const rect=hero.getBoundingClientRect();
     scroll=media.matches ? 0 : clamp(-rect.top/Math.min(height,innerHeight));
@@ -138,8 +144,10 @@ export function mountHero(hero, canvas, field, onChange, onPause) {
 
   // Hover softens into a wider field behind the text, independent of the artwork.
   function background(t) {
-    fx.clearRect(0,0,width,height);
-    if(media.matches) return;
+    // The static grid lives in CSS. Only clear a frame that had an overlay.
+    if(fieldPainted) fx.clearRect(0,0,width,height);
+    fieldPainted=!media.matches && (power>.01 || scroll>.01);
+    if(!fieldPainted) return;
     const pitch=width<=760?24:32;
     const radius=Math.min(190,Math.max(102,width*.13));
     if(power>.01) {
@@ -148,20 +156,22 @@ export function mountHero(hero, canvas, field, onChange, onPause) {
       fx.fillStyle=glow; fx.globalAlpha=power;
       fx.fillRect(x-radius,y-radius,radius*2,radius*2);
     }
-    if(power>.01 || scroll>.01) {
-      const wave=scroll*height*1.85;
-      for(let b=pitch/2;b<height;b+=pitch) {
-        for(let a=pitch/2;a<width;a+=pitch) {
-          const glow=ease(1-Math.hypot(a-x,b-y)/radius)*power;
-          const tide=ease(1-Math.abs(height-b-wave+Math.sin(a/110)*28)/120)*ease(scroll*15);
-          const strength=Math.max(glow,tide);
-          if(strength<.01)continue;
-          fx.globalAlpha=.64*strength;
-          fx.fillStyle=(a+b)% (pitch*3)===0?"#8ffaa9":"#57cbfa";
-          fx.beginPath();
-          fx.arc(a,b,1+strength*(2.2+Math.sin(t*3+(a+b)*.03)*.7),0,circle);
-          fx.fill();
-        }
+    const wave=scroll*height*1.85;
+    const tideStrength=ease(scroll*15);
+    // At the top of the page the only active dots are inside the lens.
+    for(let b=pitch/2;b<height;b+=pitch) {
+      if(!tideStrength && Math.abs(b-y)>radius) continue;
+      for(let a=pitch/2;a<width;a+=pitch) {
+        if(!tideStrength && Math.abs(a-x)>radius) continue;
+        const glow=ease(1-Math.hypot(a-x,b-y)/radius)*power;
+        const tide=tideStrength && ease(1-Math.abs(height-b-wave+Math.sin(a/110)*28)/120)*tideStrength;
+        const strength=Math.max(glow,tide);
+        if(strength<.01) continue;
+        fx.globalAlpha=.64*strength;
+        fx.fillStyle=(a+b)%(pitch*3)===0?"#8ffaa9":"#57cbfa";
+        fx.beginPath();
+        fx.arc(a,b,1+strength*(2.2+Math.sin(t*3+(a+b)*.03)*.7),0,circle);
+        fx.fill();
       }
     }
     fx.globalAlpha=1;
@@ -170,14 +180,25 @@ export function mountHero(hero, canvas, field, onChange, onPause) {
   // The upper half resolves to real artwork first. A soft aperture under the
   // pointer independently develops the print, even while the wipe is traveling.
   function photo(scene,front,lens,px,py) {
+    const brushRadius=149;
+    if(px < -brushRadius || py < -brushRadius ||
+       px > SIZE+brushRadius || py > SIZE+brushRadius) lens=0;
     if(!scene.image || (front<=0 && lens<=0)) return;
+    // Once the wipe settles, reuse the existing mask until the image, wipe
+    // or pointer changes. Keep the moving dots on their own draw path.
+    if(lens<=.01 && plateImage===scene.image && plateFront===front) {
+      ctx.drawImage(plate,0,0);
+      return;
+    }
+    plateImage=lens>.01 ? null : scene.image;
+    plateFront=front;
     ink.clearRect(0,0,SIZE,SIZE);
     const mask=ink.createLinearGradient(0,front-145,0,front+68);
     mask.addColorStop(0,"#fff"); mask.addColorStop(.46,"#ffffffe0"); mask.addColorStop(1,"#fff0");
     ink.fillStyle=mask;
     ink.fillRect(0,0,SIZE,SIZE);
     if(lens>.01) {
-      const brush=ink.createRadialGradient(px,py,35,px,py,149);
+      const brush=ink.createRadialGradient(px,py,35,px,py,brushRadius);
       brush.addColorStop(0,"white"); brush.addColorStop(1,"#fff0");
       ink.globalAlpha=lens;
       ink.fillStyle=brush;
@@ -316,6 +337,7 @@ export function mountHero(hero, canvas, field, onChange, onPause) {
   listen(window,"scroll",updateScroll);
   listen(document,"visibilitychange",visibility);
   listen(canvas.parentElement,"pointerdown",e=>{
+    if(media.matches) return;
     pointer(e);
     pulse={x:(tx-offsetX)*SIZE/side,y:(ty-offsetY)*SIZE/side,t:time};
     wake();
