@@ -26,7 +26,7 @@ const navigation = [
   ["Portfolio", "#work"],
   ["Projects", "#projects"],
   ["Experience", "#experience"],
-  ["Résumé", resume],
+  ["Resume", resume],
 ];
 
 function Signature() {
@@ -476,7 +476,7 @@ function Portfolio() {
           <Title>Selected projects.</Title>
         </div>
         <a className="outline" href={resume}>
-          View résumé <ArrowUpRight size={15} />
+          View resume <ArrowUpRight size={15} />
         </a>
       </div>
       <div className="brands container">
@@ -668,7 +668,7 @@ export default function App() {
               <p className="label">Experience</p>
               <Title>Background.</Title>
               <a href={resume} className="outline">
-                Read my résumé <ArrowUpRight size={16} />
+                Read my resume <ArrowUpRight size={16} />
               </a>
             </div>
             <div className="roles">
@@ -705,7 +705,7 @@ export default function App() {
           <div className="foot">
             <Signature />
             <a href="https://www.linkedin.com/in/misaeldejesus/" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={15} /></a>
-            <a href={resume}>Résumé <ArrowUpRight size={15} /></a>
+            <a href={resume}>Resume <ArrowUpRight size={15} /></a>
             <a href="#home" aria-label="Back to top">
               <ArrowUp />
             </a>
