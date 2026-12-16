@@ -31,11 +31,11 @@ export function Title({ children }) {
 }
 
 const examples = [
-  ["foundry", "Game publishing", "Studios submit releases and split contributor shares in one workspace."],
-  ["goodneighbor", "Inventory reservations", "Each confirmed donation counts once, even when several people respond at the same time."],
-  ["satforge", "Transaction history", "Each order has a record of completed steps so a retry can pick up where it stopped."],
-  ["arbor", "Signature verification", "A branching view traces a signature from one of 256 keys back to the root."],
-  ["equityfi", "Account activity", "Separate views distinguish account balances from activity across the network."],
+  ["foundry", "Publishing a game", "Studios submit a store page for review and specify how to divide sales revenue among contributors."],
+  ["goodneighbor", "Splitting a donation", "If a neighbor requests six towels and accepts an offer of two, the system reserves those two and leaves room for four more."],
+  ["satforge", "Mining costs", "The public ledger shows how much Bitcoin went toward renting mining power and how much the pool credited."],
+  ["arbor", "Checking a token", "The browser checks the token’s address and artwork against the creator’s signature, even if another token uses the same name."],
+  ["equityfi", "Tracking rewards", "The dashboard separates a holder’s SPYon rewards from transactions across the entire Solana network."],
 ];
 
 // Abstract pixel diagrams of each project's core interaction.

@@ -12,12 +12,12 @@ export const projects = [
     id: "foundry",
     name: "Foundry",
     Icon: Gamepad2,
-    type: "Game marketplace",
-    headline: "Game discovery and publishing.",
+    type: "Indie game store",
+    headline: "A storefront for indie studios.",
     summary:
-      "Players can filter games by genre, search by studio and open titles from their own library.",
+      "Foundry lets players try free games in their browser and save them to a personal library. Studios submit games for review and set revenue shares for their team.",
     detail:
-      "The storefront reads the public catalog and the player’s library in parallel. A separate workspace lets studios submit releases and assign contributor shares.",
+      "I built the publishing workflow so a studio can prepare a store page, design collectible case artwork and track its submission. Games stay private until approval.",
     tools: "React, Next.js, TypeScript, PostgreSQL",
     url: "https://foundry-production-b51a.up.railway.app/",
     alt: "Foundry storefront with featured game, release feed, and game shelf",
@@ -26,12 +26,12 @@ export const projects = [
     id: "goodneighbor",
     name: "Goodneighbor",
     Icon: HandHeart,
-    type: "Community platform",
-    headline: "Local donation directory.",
+    type: "Donation directory",
+    headline: "Where to donate everyday essentials.",
     summary:
-      "I organized 44 requested items from four organizations into a searchable directory, with each listing linked to its source.",
+      "Goodneighbor helps donors find organizations that need items like towels or diapers. Each listing links to the organization’s own wish list and delivery instructions.",
     detail:
-      "For community posts, I built an offer flow that reserves quantities as people respond. A confirmation counts once, so two people can help with the same request without double-counting the handoff.",
+      "I combined four organizations’ wish lists into one searchable catalog. Neighbors can also post their own requests, split a donation across several people and arrange handoffs privately.",
     tools: "JavaScript, Node.js, SQLite",
     alt: "Goodneighbor directory of requested household essentials",
   },
@@ -39,12 +39,12 @@ export const projects = [
     id: "satforge",
     name: "Satforge",
     Icon: Cpu,
-    type: "Data infrastructure",
-    headline: "Transaction reporting.",
+    type: "Bitcoin mining",
+    headline: "Mining funded by creator fees.",
     summary:
-      "I built a dashboard that traces creator fees through currency conversion, mining orders, and allocation records.",
+      "Satforge uses a token creator’s Pump.fun fees as the budget for renting Bitcoin mining power. The goal is to share any net proceeds with eligible holders as xBTC on Solana.",
     detail:
-      "The interface separates the current state from the history of each step. I split the backend into stages that record their work in PostgreSQL, so a retry can check what already happened. A CSV export lets people examine the underlying records.",
+      "I built a public ledger so holders can follow the money from fee collection through mining orders. They can compare the cost of renting equipment with the Bitcoin credited by the mining pool.",
     tools: "Next.js, Node.js, TypeScript, PostgreSQL",
     url: "https://hashfund.tech/",
     alt: "Satforge product page with a mining unit and a three-part navigation sequence",
@@ -53,12 +53,12 @@ export const projects = [
     id: "arbor",
     name: "Arbor",
     Icon: Network,
-    type: "Data visualization",
-    headline: "Signature verification.",
+    type: "Token launchpad",
+    headline: "Who signed this token launch?",
     summary:
-      "I designed a tree view that shows how a set of 256 one-time keys changes with each signature.",
+      "Arbor lets creators sign the details of a Pump.fun token launch. Anyone can check in their browser that the token’s address, name, ticker and image match what the creator signed.",
     detail:
-      "The interface gives each key a leaf. A separate verification screen traces a signature back to the tree’s root. I used the same visual language in the overview and the detail view so someone can move between them without learning a second notation.",
+      "I visualized 256 one-time signing keys as leaves on a tree. Creators can see which keys they’ve used, and visitors can trace a signature back to the creator’s public identity.",
     tools: "React, TypeScript, Vite, Express",
     alt: "Arbor overview with a branching diagram of a signature verification path",
     gallery: [
@@ -70,12 +70,12 @@ export const projects = [
     id: "equityfi",
     name: "EquityFi",
     Icon: Boxes,
-    type: "Financial software",
-    headline: "Account dashboard.",
+    type: "Solana staking",
+    headline: "How staking rewards are split.",
     summary:
-      "I designed a dashboard that distinguishes network-wide activity from the state of a person’s holdings and withdrawals.",
+      "EquityFi lets EQT holders track staked tokens and withdrawal requests. Its calculator shows how much of a funded SPYon reward pool each person would receive based on their stake.",
     detail:
-      "The main design decision was where to show context. The network panel labels the source of its activity, while the account controls display which actions are available. The captured interface shows the product in withdrawals-only mode.",
+      "EquityFi holds deposited tokens. Rewards depend on pool funding and can be zero. I kept the account ledger separate from the public Solana feed so network activity can’t be mistaken for customer payouts. The screenshot shows new deposits closed.",
     tools: "Next.js, TypeScript, Solana",
     url: "https://equityfi.live/",
     alt: "EquityFi dashboard with network activity and a withdrawals-only status",
@@ -85,12 +85,12 @@ export const projects = [
     name: "Horizon",
     fullName: "Horizon Media Group",
     Icon: Sunset,
-    type: "Agency website",
-    headline: "Agency portfolio and inquiries.",
+    type: "Marketing agency",
+    headline: "From campaign gallery to client brief.",
     summary:
-      "Visitors can swipe through the agency’s work, choose services and set a budget in one project brief.",
+      "Horizon Media Group showcases branding, film and web projects. Prospective clients can browse campaigns, select services and send the agency a brief with their goals and budget.",
     detail:
-      "I built a Node.js API that validates each brief and saves it in PostgreSQL before sending an email alert. If delivery fails, the inquiry is still in the team’s private inbox.",
+      "I built a gallery that scrolls sideways on desktop and supports swipes on mobile. The inquiry form saves each brief to the team’s private inbox before sending an email alert, so a missed email doesn’t lose the request.",
     tools: "JavaScript, Node.js, PostgreSQL",
     alt: "Horizon Media Group homepage with an animated sunset",
     gallery: [

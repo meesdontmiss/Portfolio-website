@@ -647,9 +647,9 @@ export default function App() {
         <div className="body-grid">
           <section className="about container" id="about">
             <div className="lead-info">
-              <span className="label">Featured project / Game marketplace</span>
-              <Title>Foundry</Title>
-              <RevealText>A game store with a searchable catalog and personal libraries. Studios publish releases and assign contributor shares.</RevealText>
+              <span className="label">Featured project / {featured.type}</span>
+              <Title>{featured.name}</Title>
+              <RevealText>Play indie games in your browser. Developers can submit a game, design its cover and set each contributor’s share of sales.</RevealText>
               <div className="lead-links">
                 <a className="outline" href={featured.url} target="_blank" rel="noreferrer">
                   Visit Foundry <ArrowUpRight size={16} />
