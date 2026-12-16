@@ -3,7 +3,6 @@ import {
   ArrowRight,
   ArrowUp,
   ArrowUpRight,
-  AudioLines,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -16,12 +15,13 @@ import { projects } from "./projects";
 import "./instrument.css";
 
 const email = "dejesusmisael95@gmail.com";
-const resume = "/resume/Misael_De_Jesus_Creative_Technologist.pdf";
+const resume = "/resume/Misael_De_Jesus_Full_Stack_Web_Engineer.pdf";
+const featured = projects[0];
 const imagePath = (id) => "/work/" + id + ".webp";
 const matchProject = () =>
   projects.find((project) => location.hash === "#project-" + project.id);
 const navigation = [
-  ["About", "#about"],
+  ["Featured", "#about"],
   ["Portfolio", "#work"],
   ["Projects", "#projects"],
   ["Experience", "#experience"],
@@ -439,13 +439,6 @@ function Portfolio() {
             className={"brand " + id}
             href={"#project-" + id}
             onClick={() => select(i)}
-            onPointerMove={(event) => {
-              if (
-                event.pointerType === "mouse" &&
-                (event.movementX || event.movementY)
-              )
-                select(i);
-            }}
           >
             <Icon aria-hidden="true" strokeWidth={2.4} />
             <Roll>{name}</Roll>
@@ -575,36 +568,38 @@ export default function App() {
                 <span>Misael De Jesus.</span>
               </span>{" "}
               <span className="line">
-                <span>Product engineer.</span>
+                <span>Full-stack engineer.</span>
               </span>
             </h1>
             <p>
-              I’m a Chicago-based developer building web apps, from a game
-              marketplace to a sound studio you can play in your browser.
+              Chicago, IL · React, TypeScript, Node.js and PostgreSQL
             </p>
-            <Action href="#work">View my work</Action>
+            <Action href="#about">View Foundry</Action>
           </div>
           <Monogram />
         </section>
         <div className="body-grid">
           <section className="about container" id="about">
-            <RevealText>
-              I started with a question from my own music sessions. Could I
-              shape a sound, play it, and export it without switching tools?
-            </RevealText>
-            <RevealText>
-              That became SoundLab. Try a patch, turn up the brightness, and
-              play the same note again.
-            </RevealText>
-            <a className="outline" href="#project-soundlab">
-              Play SoundLab <AudioLines size={16} />
+            <div className="lead-info">
+              <span className="label">Featured project / Game marketplace</span>
+              <h2>{featured.name}</h2>
+              <RevealText>A storefront for independent games with a searchable catalog, personal libraries and a publishing dashboard for studios.</RevealText>
+              <div className="lead-links">
+                <a className="outline" href={featured.url} target="_blank" rel="noreferrer">
+                  Visit Foundry <ArrowUpRight size={16} />
+                </a>
+                <a href="#project-foundry">Case study <ArrowRight size={16} /></a>
+              </div>
+            </div>
+            <a href={featured.url} target="_blank" rel="noreferrer" className="lead-screen" aria-label="Open the Foundry store">
+              <img src={imagePath(featured.id)} alt={featured.alt} />
             </a>
           </section>
           <Portfolio />
           <section id="experience" className="container experience">
             <div>
               <p className="label">Experience</p>
-              <h2>How I work.</h2>
+              <h2>Background.</h2>
               <a href={resume} className="outline">
                 Read my résumé <ArrowUpRight size={16} />
               </a>
@@ -612,19 +607,18 @@ export default function App() {
             <div className="roles">
               <article>
                 <span className="label">Independent software projects</span>
-                <h3>Product engineering</h3>
+                <h3>Full-stack development</h3>
                 <p>
-                  I build interfaces in React and TypeScript, write Node.js
-                  services, and model data in PostgreSQL and SQLite.
+                  Developer tools, API integrations, transaction reporting and
+                  data import workflows.
                 </p>
               </article>
               <article>
                 <span className="label">Freelance since 2019</span>
-                <h3>Creative technology</h3>
+                <h3>Web design and development</h3>
                 <p>
-                  My background in production taught me to work from a brief,
-                  make decisions about timing and interaction, and deliver work
-                  across formats.
+                  Client websites, responsive interfaces and cross-browser
+                  support for retail and hospitality businesses.
                 </p>
               </article>
             </div>

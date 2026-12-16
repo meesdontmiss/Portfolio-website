@@ -13,11 +13,11 @@ export const projects = [
     name: "Foundry",
     Icon: Gamepad2,
     type: "Game marketplace",
-    headline: "A game store built around the shelf.",
+    headline: "Game discovery and publishing.",
     summary:
-      "I designed a storefront where players can browse covers, search by studio, and open a game without losing their place.",
+      "Players can filter games by genre, search by studio and open titles from their own library.",
     detail:
-      "A release appears in the featured carousel, the release feed, and the shelf. I connected those views to one catalog and kept the player’s library separate, so the same title can offer a different next step depending on ownership.",
+      "The storefront reads the public catalog and the player’s library in parallel. A separate workspace lets studios submit releases and assign contributor shares.",
     tools: "React, Next.js, TypeScript, PostgreSQL",
     url: "https://foundry-production-b51a.up.railway.app/",
     alt: "Foundry storefront with featured game, release feed, and game shelf",
@@ -27,7 +27,7 @@ export const projects = [
     name: "Goodneighbor",
     Icon: HandHeart,
     type: "Community platform",
-    headline: "From a wish list to a handoff.",
+    headline: "Local donation directory.",
     summary:
       "I organized 44 requested items from four organizations into a searchable directory, with each listing linked to its source.",
     detail:
@@ -40,7 +40,7 @@ export const projects = [
     name: "Satforge",
     Icon: Cpu,
     type: "Data infrastructure",
-    headline: "A ledger for a multi-step process.",
+    headline: "Transaction reporting.",
     summary:
       "I built a dashboard that traces creator fees through currency conversion, mining orders, and allocation records.",
     detail:
@@ -50,24 +50,11 @@ export const projects = [
     alt: "Satforge product page with a mining unit and a three-part navigation sequence",
   },
   {
-    id: "soundlab",
-    name: "SoundLab",
-    Icon: AudioLines,
-    type: "Audio software",
-    headline: "One sound, from first note to export.",
-    summary:
-      "I built a browser workstation where musicians can play a patch, adjust its parameters, and compare variations.",
-    detail:
-      "Live playback and offline WAV rendering share one sound definition. Try the FM Bell Keys patch below. Change brightness and play the same note again to hear the difference.",
-    tools: "JavaScript, Node.js, Web Audio, MIDI",
-    alt: "SoundLab workstation with waveform, patch controls, variations, and keyboard",
-  },
-  {
     id: "arbor",
     name: "Arbor",
     Icon: Network,
     type: "Data visualization",
-    headline: "Making a signing key visible.",
+    headline: "Signature verification.",
     summary:
       "I designed a tree view that shows how a set of 256 one-time keys changes with each signature.",
     detail:
@@ -84,7 +71,7 @@ export const projects = [
     name: "EquityFi",
     Icon: Boxes,
     type: "Financial software",
-    headline: "Separating network activity from account status.",
+    headline: "Account dashboard.",
     summary:
       "I designed a dashboard that distinguishes network-wide activity from the state of a person’s holdings and withdrawals.",
     detail:
@@ -92,5 +79,18 @@ export const projects = [
     tools: "Next.js, TypeScript, Solana",
     url: "https://equityfi.live/",
     alt: "EquityFi dashboard with network activity and a withdrawals-only status",
+  },
+  {
+    id: "soundlab",
+    name: "SoundLab",
+    Icon: AudioLines,
+    type: "Side project / Audio",
+    headline: "Browser audio workstation.",
+    summary:
+      "I built a browser workstation where musicians can play a patch, adjust its parameters, and compare variations.",
+    detail:
+      "MIDI playback and WAV export use the same synthesis engine. The keyboard below uses the FM Bell Keys patch.",
+    tools: "JavaScript, Node.js, Web Audio, MIDI",
+    alt: "SoundLab workstation with waveform, patch controls, variations, and keyboard",
   },
 ];
