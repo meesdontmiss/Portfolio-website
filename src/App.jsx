@@ -65,12 +65,14 @@ function Header() {
   useEffect(() => {
     const onScroll = () => setScrolled(scrollY > innerHeight * 0.48);
     const onKey = (event) => {
-      if (event.key !== "Escape") return;
-      if (menuButton.current.getAttribute("aria-expanded") === "true")
-        menuButton.current.focus();
-      if (projectButton.current.getAttribute("aria-expanded") === "true")
-        projectButton.current.focus();
-      dismiss();
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      if (projectButton.current.getAttribute("aria-expanded") === "true") {
+        setFlyout(false);
+        projectButton.current.focus({ preventScroll: true });
+      } else if (menuButton.current.getAttribute("aria-expanded") === "true") {
+        setOpen(false);
+        menuButton.current.focus({ preventScroll: true });
+      }
     };
     const outside = (event) => {
       if (!nav.current.contains(event.target)) dismiss();
@@ -126,7 +128,14 @@ function Header() {
         className={open ? "expanded" : ""}
         aria-label="Main navigation"
         onClick={(e) => {
-          if (e.target.closest("a")) {
+          const link = e.target.closest("a");
+          if (link) {
+            // A hidden picker link cannot receive focus when the dialog closes.
+            // Give the dialog a visible return target before the hash changes.
+            if (link.closest(".flyout")) {
+              const trigger = open ? menuButton : projectButton;
+              trigger.current.focus({ preventScroll: true });
+            }
             dismiss();
             clearHighlight();
           }

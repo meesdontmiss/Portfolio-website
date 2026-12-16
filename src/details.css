@@ -37,6 +37,12 @@
   align-self: center;
 }
 .preview:hover figcaption { color: var(--mint); }
+.project-picker a:focus-visible,
+.picker:focus-visible,
+.menu:focus-visible {
+  outline-offset: -3px;
+}
+.picker:focus-visible { border-radius: 18px; }
 .flyout figure { animation: enter .33s var(--ease); }
 .flyout { isolation: isolate; }
 .project-picker a { transition: background .22s, color .22s, transform .28s var(--ease); }
@@ -220,7 +226,10 @@ footer::before {
     transform: none;
     transition: grid-template-rows .36s var(--ease), visibility .28s, opacity .3s;
   }
-  .expanded .flyout[data-open=true] { grid-template-rows: 1fr; }
+  .expanded .flyout[data-open=true] {
+    grid-template-rows: 1fr;
+    transition: grid-template-rows .36s var(--ease), opacity .3s;
+  }
   .expanded .project-picker { min-height: 0; padding: 0; overflow: hidden; justify-content: start; }
   .expanded .project-picker a { font-size: 16px; height: 43px; flex-shrink: 0; }
   .expanded .preview, .expanded .flyout::before { display: none; }

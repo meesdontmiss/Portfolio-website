@@ -265,6 +265,8 @@ nav {
 .flyout[data-open="true"] {
   opacity: 1;
   visibility: visible;
+  /* Make links focusable immediately, including before the first painted frame. */
+  transition: opacity 0.2s, transform 0.32s var(--ease);
   transform: none;
 }
 .project-picker {
@@ -1115,6 +1117,7 @@ figcaption {
   }
   .expanded .links {
     visibility: visible;
+    transition: opacity 0.25s, transform 0.36s var(--ease);
     opacity: 1;
     transform: none;
   }
