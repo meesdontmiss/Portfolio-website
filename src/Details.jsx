@@ -1,0 +1,103 @@
+import React, { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Copy, Check } from "lucide-react";
+
+// Keep the actual heading available to readers throughout the reveal.
+export function Title({ children }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    if (motion.matches || !window.IntersectionObserver) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      el.classList.add("revealed");
+      observer.disconnect();
+    }, { threshold: 0.35 });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <h2 className="matrix-title" ref={ref} aria-label={children}>
+      {children.split(" ").map((word, i) => (
+        <React.Fragment key={i}>
+          {i > 0 && " "}
+          <span aria-hidden="true">{[...word].map((char, j) => (
+            <b key={j} style={{"--order": i * 7 + j}}>{char}</b>
+          ))}</span>
+        </React.Fragment>
+      ))}
+    </h2>
+  );
+}
+
+const examples = [
+  ["foundry", "Game publishing", "Studios submit releases and split contributor shares in one workspace."],
+  ["goodneighbor", "Inventory reservations", "Each confirmed donation counts once, even when several people respond at the same time."],
+  ["satforge", "Transaction history", "Each order has a record of completed steps so a retry can pick up where it stopped."],
+  ["arbor", "Signature verification", "A branching view traces a signature from one of 256 keys back to the root."],
+  ["equityfi", "Account activity", "Separate views distinguish account balances from activity across the network."],
+];
+
+// Abstract pixel diagrams of each project's core interaction.
+function Diagram({ index }) {
+  const paths = [
+    ["M-30 15 0 0 30 15 0 30Z", "M-30 0 0 -15 30 0 0 15Z", "M-30 -15 0 -30 30 -15 0 0Z"],
+    ["M-28 0V-25H-3V0Z","M3 0V-25H28V0Z", "M-11 17 -2 26 16 8"],
+    ["M-30 -24H30 M-30 -12H14", "M-30 0H30 M-30 12H14","M-30 24H30"],
+    ["M0 29V7M-20 -10V7H20V-10","M-30 -24V-10H-10V-24","M10 -24V-10H30V-24"],
+    ["M-24 24V4 M-12 24V-9", "M0 24V-23 M12 24V3", "M24 24V-16"],
+  ];
+  return (
+    <svg viewBox="-45 -42 90 84" aria-hidden="true" className="diagram">
+      {paths[index].map((d, i) => (
+        <path key={d} d={d} strokeDasharray="0.1 6.1" style={{"--part":i}} />
+      ))}
+    </svg>
+  );
+}
+
+export function Engineering({ projects }) {
+  return (
+    <section className="engineering container" aria-label="Engineering case studies">
+      <div>
+        <p className="label">Case studies</p>
+        <Title>Inside the work.</Title>
+      </div>
+      {examples.map(([id, title, text], i) => (
+        <a key={id} href={"#project-" + id}>
+          <Diagram index={i} />
+          <h3>{title}</h3>
+          <p>{text}</p>
+          <span className="label">{projects.find(p => p.id === id).name} <ArrowUpRight size={15} /></span>
+        </a>
+      ))}
+    </section>
+  );
+}
+
+export function CopyEmail({ email }) {
+  const [status, setStatus] = useState("");
+  const timer = useRef();
+  useEffect(() => () => clearTimeout(timer.current), []);
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(email);
+      setStatus("Copied");
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(document.querySelector(".email span"));
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      setStatus("Email selected");
+    }
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setStatus(""), 2200);
+  }
+  return (
+    <button type="button" className="circle copy-email" aria-label="Copy email address" onClick={copy}>
+      {status === "Copied" ? <Check /> : <Copy />}
+      <span role="status">{status}</span>
+    </button>
+  );
+}

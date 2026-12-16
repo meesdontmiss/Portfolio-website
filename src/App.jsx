@@ -13,6 +13,7 @@ import Monogram from "./Monogram";
 import Instrument from "./Instrument";
 import { projects } from "./projects";
 import "./instrument.css";
+import { Title, Engineering, CopyEmail } from "./Details";
 
 const email = "dejesusmisael95@gmail.com";
 const resume = "/resume/Misael_De_Jesus_Full_Stack_Web_Engineer.pdf";
@@ -31,7 +32,7 @@ const navigation = [
 function Signature() {
   return (
     <a className="signature" href="#home" aria-label="Misael De Jesus home">
-      misael.dejesus <i aria-hidden="true">m</i>
+      <span>misael.dejesus</span> <img src="/favicon.svg" width="25" height="25" alt="" />
     </a>
   );
 }
@@ -39,9 +40,11 @@ function Signature() {
 function Roll({ children }) {
   return (
     <span className="roll">
-      <span>
-        {children}
-        <span aria-hidden="true">{children}</span>
+      <span className="sr-only">{children}</span>
+      <span className="letters" aria-hidden="true">
+        {[...children].map((letter, index) => (
+          <span key={index} style={{ "--letter": index }} data-char={letter}>{letter}</span>
+        ))}
       </span>
     </span>
   );
@@ -85,6 +88,24 @@ function Header() {
       document.removeEventListener("pointerdown", outside);
     };
   }, []);
+  useEffect(() => {
+    if (!open) return;
+    const button = menuButton.current;
+    nav.current.querySelector(".nav-entry a").focus({preventScroll:true});
+    function trap(e) {
+      if (e.key !== "Tab") return;
+      const first = nav.current.querySelector(".signature");
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        button.focus();
+      } else if (!e.shiftKey && document.activeElement === button) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+    document.addEventListener("keydown", trap);
+    return () => document.removeEventListener("keydown", trap);
+  }, [open]);
   function highlight(event) {
     const el = event.currentTarget;
     nav.current.style.setProperty("--highlight-x", el.offsetLeft + "px");
@@ -116,7 +137,8 @@ function Header() {
             clearHighlight();
           }
         }}
-        onPointerLeave={() => {
+        onPointerLeave={(event) => {
+          if (event.pointerType !== "mouse" || open) return;
           if (!nav.current.querySelector(".flyout:focus-within"))
             setFlyout(false);
           clearHighlight();
@@ -134,7 +156,7 @@ function Header() {
                 if (url !== "#projects") setFlyout(false);
               }}
               onPointerEnter={(e) => {
-                if (e.pointerType === "mouse") {
+                if (e.pointerType === "mouse" && !open) {
                   highlight(e);
                   setFlyout(
                     url === "#projects" &&
@@ -156,7 +178,7 @@ function Header() {
                     aria-controls="picker"
                     aria-expanded={flyout}
                     aria-label="Project menu"
-                    onClick={() => setFlyout(!flyout)}
+                    onClick={() => setFlyout((expanded) => !expanded)}
                   >
                     <ChevronDown size={14} />
                   </button>
@@ -180,10 +202,12 @@ function Header() {
                         </a>
                       ))}
                     </div>
-                    <figure key={preview.id}>
-                      <img src={imagePath(preview.id)} alt="" />
-                      <figcaption>{preview.type}</figcaption>
-                    </figure>
+                    <a className="preview" href={"#project-" + preview.id}>
+                      <figure key={preview.id}>
+                        <img src={imagePath(preview.id)} alt="" />
+                        <figcaption>{preview.type} <ArrowUpRight size={16} /></figcaption>
+                      </figure>
+                    </a>
                   </div>
                 </>
               )}
@@ -197,7 +221,7 @@ function Header() {
               setFlyout(false);
             }}
           >
-            <Roll>Get in touch</Roll>
+            <Roll>Get in touch</Roll><ArrowRight size={15} />
           </a>
         </div>
         <button
@@ -405,14 +429,37 @@ function Portfolio() {
   function select(i) {
     if (index !== i) setSlide({ position: nearestSlot(i), from: position });
   }
-  const touch = useRef(null);
-  function touchEnd(event) {
-    const start = touch.current;
-    touch.current = null;
-    if (!start || event.changedTouches.length !== 1) return;
-    const dx = event.changedTouches[0].clientX - start.clientX;
-    const dy = event.changedTouches[0].clientY - start.clientY;
-    if (Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 1.5)
+  const drag = useRef(null);
+  const dragged = useRef(false);
+  function startDrag(e) {
+    dragged.current = false;
+    if (!e.isPrimary || e.button !== 0) {
+      drag.current = null;
+      return;
+    }
+    drag.current = { x: e.clientX, y: e.clientY, id: e.pointerId };
+  }
+  function moveDrag(e) {
+    const start = drag.current;
+    if (!start || start.id !== e.pointerId) return;
+    const dx = e.clientX - start.x;
+    if (!dragged.current) {
+      if (Math.abs(dx) < 7 || Math.abs(dx) < Math.abs(e.clientY - start.y)) return;
+      e.currentTarget.setPointerCapture(e.pointerId);
+      dragged.current = true;
+      e.currentTarget.classList.add("dragging");
+    }
+    const limit = e.currentTarget.clientWidth;
+    e.currentTarget.style.setProperty("--drag", Math.max(-limit, Math.min(limit, dx)) + "px");
+  }
+  function endDrag(e) {
+    const start = drag.current;
+    if (!start || start.id !== e.pointerId) return;
+    drag.current = null;
+    e.currentTarget.classList.remove("dragging");
+    e.currentTarget.style.removeProperty("--drag");
+    const dx = e.clientX - start.x;
+    if (dragged.current && e.type === "pointerup" && Math.abs(dx) > 44)
       step(dx < 0 ? 1 : -1);
   }
   const project = projects[index];
@@ -426,7 +473,7 @@ function Portfolio() {
       <div className="container portfolio-title">
         <div>
           <p className="label">Portfolio</p>
-          <h2>Selected projects.</h2>
+          <Title>Selected projects.</Title>
         </div>
         <a className="outline" href={resume}>
           View résumé <ArrowUpRight size={15} />
@@ -447,7 +494,8 @@ function Portfolio() {
       </div>
       <div id="projects" className="container">
         <div className="feature-head">
-          <span className="label">Inside the projects</span>
+          <span className="label">Project gallery</span>
+          <span className="folio label" aria-hidden="true">{String(index+1).padStart(2,"0")} / {String(count).padStart(2,"0")}</span>
           <div className="controls">
             <button
               className="circle"
@@ -467,17 +515,35 @@ function Portfolio() {
         </div>
         <div
           className="slides"
-          onTouchStart={(e) => {
-            touch.current = e.touches.length === 1 ? e.touches[0] : null;
+          role="region"
+          aria-label="Project gallery"
+          aria-roledescription="carousel"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+              e.preventDefault();
+              e.currentTarget.focus({ preventScroll: true });
+              step(e.key === "ArrowRight" ? 1 : -1);
+            }
           }}
-          onTouchEnd={touchEnd}
-          onTouchCancel={() => {
-            touch.current = null;
+          onDragStart={(e) => e.preventDefault()}
+          onPointerDown={startDrag}
+          onPointerMove={moveDrag}
+          onPointerUp={endDrag}
+          onPointerCancel={endDrag}
+          onLostPointerCapture={(e) => {
+            // Touch implicitly captures the image first. Its loss event bubbles
+            // when the gallery takes over and must not cancel the swipe.
+            if (e.target === e.currentTarget) endDrag(e);
+          }}
+          onClickCapture={(e) => {
+            if (e.detail && dragged.current) e.preventDefault();
+            dragged.current = false;
           }}
         >
           <div
             className="track"
-            style={{ transform: "translateX(" + -position * 100 + "%)" }}
+            style={{ transform: "translateX(calc(" + -position * 100 + "% + var(--drag, 0px)))" }}
           >
             {projects.map((project, i) => (
               <article
@@ -510,7 +576,7 @@ function Portfolio() {
                   href={"#project-" + project.id}
                   aria-label={"Open " + project.name}
                 >
-                  <img alt={project.alt} src={imagePath(project.id)} />
+                  <img alt={project.alt} src={imagePath(project.id)} loading="lazy" />
                 </a>
               </article>
             ))}
@@ -572,7 +638,7 @@ export default function App() {
               </span>
             </h1>
             <p>
-              Chicago, IL · React, TypeScript, Node.js and PostgreSQL
+              Chicago, IL<br />React, TypeScript, Node.js &amp; PostgreSQL
             </p>
             <Action href="#about">View Foundry</Action>
           </div>
@@ -582,8 +648,8 @@ export default function App() {
           <section className="about container" id="about">
             <div className="lead-info">
               <span className="label">Featured project / Game marketplace</span>
-              <h2>{featured.name}</h2>
-              <RevealText>A storefront for independent games with a searchable catalog, personal libraries and a publishing dashboard for studios.</RevealText>
+              <Title>Foundry</Title>
+              <RevealText>A game store with a searchable catalog and personal libraries. Studios publish releases and assign contributor shares.</RevealText>
               <div className="lead-links">
                 <a className="outline" href={featured.url} target="_blank" rel="noreferrer">
                   Visit Foundry <ArrowUpRight size={16} />
@@ -596,10 +662,11 @@ export default function App() {
             </a>
           </section>
           <Portfolio />
+          <Engineering projects={projects} />
           <section id="experience" className="container experience">
             <div>
               <p className="label">Experience</p>
-              <h2>Background.</h2>
+              <Title>Background.</Title>
               <a href={resume} className="outline">
                 Read my résumé <ArrowUpRight size={16} />
               </a>
@@ -628,12 +695,17 @@ export default function App() {
       <footer id="contact">
         <div className="container">
           <p className="label">Chicago, IL & remote</p>
-          <h2>Get in touch.</h2>
-          <a className="email" href={"mailto:" + email}>
-            {email} <ArrowUpRight />
-          </a>
+          <Title>Get in touch.</Title>
+          <div className="email-row">
+            <a className="email" href={"mailto:" + email}>
+              <span>{email}</span> <ArrowUpRight />
+            </a>
+            <CopyEmail email={email} />
+          </div>
           <div className="foot">
             <Signature />
+            <a href="https://www.linkedin.com/in/misaeldejesus/" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={15} /></a>
+            <a href={resume}>Résumé <ArrowUpRight size={15} /></a>
             <a href="#home" aria-label="Back to top">
               <ArrowUp />
             </a>

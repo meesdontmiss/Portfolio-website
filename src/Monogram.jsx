@@ -6,18 +6,18 @@ function createParticles() {
   mask.width = 820;
   mask.height = 820;
   const brush = mask.getContext("2d");
-  brush.translate(415, 407);
-  brush.rotate(-0.18);
-  brush.transform(1, 0, -0.26, 1, 0, 0);
-  brush.lineWidth = 31;
+  brush.translate(410, 414);
+  brush.rotate(-0.22);
+  brush.transform(1, 0, -0.38, 1, 0, 0);
+  brush.lineWidth = 32;
   brush.lineCap = "round";
-  for (const offset of [-47, 0, 47]) {
-    const radius = 122 + offset;
-    for (const center of [-122, 122]) {
+  for (const offset of [-52, 0, 52]) {
+    const radius = 128 + offset;
+    for (const center of [-128, 128]) {
       brush.beginPath();
-      brush.moveTo(center - radius, 228);
+      brush.moveTo(center - radius, 240);
       brush.arc(center, -72, radius, Math.PI, 2 * Math.PI);
-      brush.lineTo(center + radius, 228);
+      brush.lineTo(center + radius, 240);
       brush.stroke();
     }
   }
@@ -31,7 +31,7 @@ function createParticles() {
   for (let y = 0; y < 820; y += 9) {
     for (let x = 0; x < 820; x += 9) {
       if (pixels[(y * 820 + x) * 4 + 3] < 95) continue;
-      dots.push({ x, y, r: 3.25 + sample() * 0.65, phase: sample() * 6.28 });
+      dots.push({ x, y, r: 3.05 + sample() * 0.6, phase: sample() * 6.28 });
     }
   }
   for (let i = 0; i < 560; i++) {
@@ -64,7 +64,7 @@ export default function Monogram() {
     let pointerStrength = 0;
     let hovered = false;
     let pulse = null;
-    const gradient = ctx.createLinearGradient(102, 250, 726, 562);
+    const gradient = ctx.createLinearGradient(94, 268, 710, 580);
     gradient.addColorStop(0, "#5c81ff");
     gradient.addColorStop(0.36, "#46cfff");
     gradient.addColorStop(0.74, "#53edc7");
@@ -84,7 +84,7 @@ export default function Monogram() {
       ctx.fillStyle = gradient;
       for (const dot of dots) {
         const wave = Math.sin(dot.x * 0.013 + dot.y * 0.008 - t * 1.75);
-        const drift = dot.dust ? 18 : 3.5;
+        const drift = dot.dust ? 18 : 1.6;
         let x = dot.x + wave * drift + scatter * 175 * Math.sin(dot.phase);
         let y =
           dot.y +

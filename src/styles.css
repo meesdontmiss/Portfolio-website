@@ -112,16 +112,11 @@ nav {
   line-height: 1;
   font-weight: 550;
 }
-.signature i {
-  display: inline-block;
-  font-size: 24px;
-  line-height: 1;
-  font-style: normal;
-  font-weight: 900;
-  transform: skew(-12deg) rotate(-10deg) translateY(-2px);
-  color: transparent;
-  background: var(--spectrum);
-  background-clip: text;
+.signature img {
+  transition: transform .55s var(--ease);
+}
+.signature:hover img {
+  transform: translateY(-2px) rotate(10deg);
 }
 .links,
 .nav-entry,
@@ -188,6 +183,7 @@ nav {
   pointer-events: none;
 }
 .contact-link {
+  gap: 8px;
   margin-left: 10px;
   background: var(--mint);
   color: var(--base);
@@ -220,19 +216,22 @@ nav {
   overflow: hidden;
   line-height: 1.3;
 }
-.roll > span {
-  display: block;
-  position: relative;
-  transition: transform 0.45s var(--ease);
+.letters {
+  display: flex;
+  white-space: pre;
 }
-.roll > span > span {
-  display: block;
+.letters > span {
+  position: relative;
+  transition: transform .44s var(--ease);
+  transition-delay: calc(var(--letter) * 12ms);
+}
+.letters > span::after {
+  content: attr(data-char);
   position: absolute;
   top: 100%;
   left: 0;
-  white-space: nowrap;
 }
-:is(a:hover, a:focus-visible, a:active) .roll > span {
+:is(a:hover, a:focus-visible, a:active) .letters > span {
   transform: translateY(-100%);
 }
 .flyout {
@@ -331,7 +330,7 @@ nav {
   overflow: hidden;
   display: flex;
   align-items: center;
-  padding: 6vh 5vw 0;
+  padding: 4vh 5vw 0;
 }
 .hero::after {
   content: "";
@@ -349,18 +348,18 @@ nav {
   pointer-events: none;
 }
 h1 {
-  font-size: clamp(45px, 5.28vw, 108px);
+  font-size: clamp(39px, 5.26vw, 108px);
   line-height: 0.99;
-  font-weight: 570;
-  letter-spacing: -0.066em;
+  font-weight: 535;
+  letter-spacing: -0.059em;
 }
 .hero-copy p {
   font-size: clamp(18px, 1.38vw, 24px);
   line-height: 1.42;
   letter-spacing: -0.025em;
-  margin: 40px 0 70px;
+  margin: 34px 0 60px;
   color: var(--muted);
-  max-width: min(34vw, 490px);
+  max-width: min(42vw, 590px);
 }
 .line {
   display: block;
@@ -399,9 +398,9 @@ h1 {
   display: block;
   position: absolute;
   right: -1vw;
-  top: 54%;
+  top: 52%;
   transform: translateY(-50%);
-  width: min(56vw, 91vh);
+  width: min(55vw, 96vh);
   aspect-ratio: 1;
   height: auto;
 }
@@ -539,7 +538,7 @@ h1 {
   transition: color 0.24s;
 }
 .reading span[data-phase="waiting"] {
-  color: #627a92;
+  color: #8198ac;
 }
 .reading span[data-phase="accent"] {
   color: var(--sky);
@@ -548,10 +547,7 @@ h1 {
   color: var(--mint);
 }
 @supports (animation-timeline: view()) {
-  .portfolio-title h2,
-  .experience h2,
   .roles article,
-  footer h2,
   .feature-head {
     animation: enter linear both;
     animation-timeline: view();
@@ -563,12 +559,12 @@ h1 {
     animation-range: entry 0% entry 82%;
   }
   .brand:nth-child(n + 4) {
-    --shift: 32px;
+    --shift: 11vw;
   }
 }
 @keyframes tile-in {
   from {
-    transform: translateX(var(--shift, -32px));
+    transform: translateX(var(--shift, -11vw));
     opacity: 0.2;
   }
   to {
@@ -891,7 +887,7 @@ h3 {
 }
 .lead-links {flex-wrap:wrap; gap:20px; margin-top:30px; font-size:15px;}
 .lead-links .outline {margin:0;}
-.lead-links a:hover {color:var(--mint);}
+.lead-links a:not(.outline):hover {color:var(--mint);}
 .lead-screen {overflow:hidden; border:1px solid var(--line); border-radius:16px; box-shadow:0 18px 62px #0005;}
 .lead-screen img {display:block; width:100%; height:auto; transition:transform .55s var(--ease);}
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
@@ -922,7 +918,7 @@ footer .email {
 }
 .foot {
   margin-top: 69px;
-  border-top: 1px solid #555;
+  border-top: 1px solid var(--line);
   padding-top: 30px;
 }
 .viewing {
@@ -1047,7 +1043,7 @@ figcaption {
     margin-left: 4px;
   }
   .hero-copy p {
-    max-width: 40vw;
+    max-width: 49vw;
   }
   .hero {
     min-height: 600px;
@@ -1172,8 +1168,8 @@ figcaption {
   .hero {
     scroll-margin-top: 60px;
     height: auto;
-    min-height: 0;
-    padding: 17px 4vw 0;
+    min-height: calc(100svh - 60px);
+    padding: 17px 4vw 64px;
     display: block;
     background-size:
       auto,
@@ -1189,9 +1185,9 @@ figcaption {
     width: 100%;
   }
   .hero-copy p {
-    max-width: 95%;
+    max-width: 100%;
     margin: 25px 0 42px;
-    font-size: 17px;
+    font-size: clamp(15px, 4.36vw, 18px);
   }
   .action {
     font-size: 12px;
@@ -1214,8 +1210,10 @@ figcaption {
     transform: none;
     top: auto;
     right: auto;
-    width: 106vw;
-    margin: 1vw -7vw 0;
+    width: min(115vw, 545px);
+    left: 50%;
+    margin: 0;
+    transform: translateX(-50%);
   }
   .hero::after {
     height: 12%;
@@ -1291,9 +1289,7 @@ figcaption {
   .reading span[data-phase] {
     color: var(--ink);
   }
-  .reading:first-child > span:first-child {
-    color: var(--base);
-  }
+
   html {
     scroll-behavior: auto;
   }
