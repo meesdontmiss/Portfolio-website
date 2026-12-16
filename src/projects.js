@@ -1,5 +1,5 @@
 import {
-  AudioLines,
+  Sunset,
   Boxes,
   Cpu,
   Gamepad2,
@@ -81,16 +81,21 @@ export const projects = [
     alt: "EquityFi dashboard with network activity and a withdrawals-only status",
   },
   {
-    id: "soundlab",
-    name: "SoundLab",
-    Icon: AudioLines,
-    type: "Side project / Audio",
-    headline: "Browser audio workstation.",
+    id: "horizon",
+    name: "Horizon",
+    fullName: "Horizon Media Group",
+    Icon: Sunset,
+    type: "Agency website",
+    headline: "Agency portfolio and inquiries.",
     summary:
-      "I built a browser workstation where musicians can play a patch, adjust its parameters, and compare variations.",
+      "Visitors can swipe through the agency’s work, choose services and set a budget in one project brief.",
     detail:
-      "MIDI playback and WAV export use the same synthesis engine. The keyboard below uses the FM Bell Keys patch.",
-    tools: "JavaScript, Node.js, Web Audio, MIDI",
-    alt: "SoundLab workstation with waveform, patch controls, variations, and keyboard",
+      "I built a Node.js API that validates each brief and saves it in PostgreSQL before sending an email alert. If delivery fails, the inquiry is still in the team’s private inbox.",
+    tools: "JavaScript, Node.js, PostgreSQL",
+    alt: "Horizon Media Group homepage with an animated sunset",
+    gallery: [
+      ["horizon-work", "Horizontal gallery of selected work"],
+      ["horizon-inquiry", "Project brief with service and budget options"],
+    ],
   },
 ];

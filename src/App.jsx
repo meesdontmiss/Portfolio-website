@@ -10,9 +10,7 @@ import {
   X,
 } from "lucide-react";
 import Monogram from "./Monogram";
-import Instrument from "./Instrument";
 import { projects } from "./projects";
-import "./instrument.css";
 import { Title, Engineering, CopyEmail } from "./Details";
 
 const email = "dejesusmisael95@gmail.com";
@@ -373,14 +371,9 @@ function ProjectDialog({ project, onClose }) {
             <X />
           </button>
         </div>
-        <h2 id="case-heading">{project.name}</h2>
+        <h2 id="case-heading">{project.fullName ?? project.name}</h2>
         <p>{project.summary}</p>
         <p>{project.detail}</p>
-        {project.id === "soundlab" && (
-          <div className="player">
-            <Instrument />
-          </div>
-        )}
         <figure>
           <img
             key={slide}
@@ -574,9 +567,7 @@ function Portfolio() {
                   <h3>{project.headline}</h3>
                   <p>{project.summary}</p>
                   <a href={"#project-" + project.id}>
-                    {project.id === "soundlab"
-                      ? "Play the instrument"
-                      : "Explore project"}{" "}
+                    Explore project{" "}
                     <ArrowUpRight size={18} />
                   </a>
                 </div>

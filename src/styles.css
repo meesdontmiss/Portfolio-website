@@ -712,8 +712,10 @@ figcaption {
 .brand.goodneighbor {
   font-weight: 530;
 }
-.brand.soundlab {
-  font-weight: 720;
+.brand.horizon {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.04em;
 }
 .feature-head {
   padding: 60px 0 19px;
@@ -855,6 +857,9 @@ h3 {
 }
 .project-screen.arbor {
   background: #287f87;
+}
+.project-screen.horizon {
+  background: linear-gradient(145deg, #733b37, #db8958 70%, #edb47b);
 }
 .experience {
   display: grid;
@@ -1004,28 +1009,6 @@ figcaption {
 }
 .case-end p {
   font-size: 15px;
-}
-.player {
-  background: #102c3c;
-  display: grid;
-  place-items: center;
-  padding: 30px 14px;
-  margin-block: 20px;
-}
-.player .instrument {
-  transform: none;
-  min-width: 0;
-}
-.instrument-head,
-.instrument-head > span,
-.instrument-screen > div,
-.slider {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.instrument-screen span {
-  font-family: Mono, monospace;
 }
 @media (min-width: 1700px) {
   .monogram {
@@ -1277,15 +1260,6 @@ figcaption {
   }
   .case h2 {
     font-size: 40px;
-  }
-  .player .instrument {
-    padding: 12px;
-  }
-  .player .keys {
-    gap: 3px;
-  }
-  .player .keys button {
-    padding-left: 3px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
