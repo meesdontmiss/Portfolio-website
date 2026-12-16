@@ -981,6 +981,34 @@ dialog::backdrop {
   background: var(--panel);
   padding: 14px 0;
 }
+.case-top .circle {
+  flex-shrink: 0;
+}
+.screen-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+  white-space: nowrap;
+}
+.screen-controls .label {
+  color: var(--mint);
+}
+/* Reserve the gallery space while each new screenshot decodes. */
+.case .screen-gallery img {
+  aspect-ratio: 1.56;
+}
+@media (max-width: 410px) {
+  .case-top {
+    gap: 10px;
+  }
+  .case-top .label {
+    font-size: 11px;
+  }
+  .screen-controls {
+    gap: 7px;
+  }
+}
 .case h2 {
   margin: 9px 0 24px;
 }

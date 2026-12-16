@@ -309,15 +309,27 @@ function RevealText({ children }) {
 
 function ProjectDialog({ project, onClose }) {
   const dialog = useRef(null);
+  const screens = useRef(null);
   const [slide, setSlide] = useState(0);
   const gallery = [[project.id, project.alt], ...(project.gallery || [])];
-  const move = (by) =>
+  const multiple = gallery.length > 1;
+  function move(by) {
     setSlide((n) => (n + by + gallery.length) % gallery.length);
+    // Keep the full screen in view below the sticky toolbar, without
+    // scrolling the portfolio underneath the dialog.
+    const panel = dialog.current;
+    const figure = screens.current.getBoundingClientRect();
+    const top = panel.querySelector(".case-top").getBoundingClientRect().bottom;
+    const bottom = panel.getBoundingClientRect().bottom;
+    const offset = Math.min(figure.top - top, Math.max(0, figure.bottom - bottom));
+    if (offset) panel.scrollTop += offset;
+  }
   useEffect(() => {
     const element = dialog.current;
     const previous = document.activeElement;
     document.body.classList.add("viewing");
     element.showModal();
+    element.querySelector(".case-close").focus({ preventScroll: true });
     return () => {
       element.close();
       document.body.classList.remove("viewing");
@@ -356,15 +368,28 @@ function ProjectDialog({ project, onClose }) {
         if (e.target === dialog.current) requestClose(e);
       }}
       onKeyDown={(e) => {
-        if (gallery.length > 1 && ["ArrowLeft", "ArrowRight"].includes(e.key))
+        if (multiple && !e.altKey && !e.metaKey && !e.ctrlKey && ["ArrowLeft", "ArrowRight"].includes(e.key)) {
+          e.preventDefault();
           move(e.key === "ArrowLeft" ? -1 : 1);
+        }
       }}
     >
       <article className="case">
         <div className="case-top">
           <span className="label">{project.type}</span>
+          {multiple && (
+            <div className="screen-controls" role="group" aria-label="Project screens">
+              <button className="circle" onClick={() => move(-1)} aria-label="Previous screen">
+                <ChevronLeft />
+              </button>
+              <span className="label" aria-hidden="true">{slide + 1} / {gallery.length}</span>
+              <button className="circle" onClick={() => move(1)} aria-label="Next screen">
+                <ChevronRight />
+              </button>
+            </div>
+          )}
           <button
-            className="circle"
+            className="circle case-close"
             aria-label="Close project"
             onClick={requestClose}
           >
@@ -374,32 +399,17 @@ function ProjectDialog({ project, onClose }) {
         <h2 id="case-heading">{project.fullName ?? project.name}</h2>
         <p>{project.summary}</p>
         <p>{project.detail}</p>
-        <figure>
+        <figure ref={screens} className={multiple ? "screen-gallery" : undefined}>
           <img
             key={slide}
             src={imagePath(gallery[slide][0])}
             alt={gallery[slide][1]}
           />
           <figcaption>
-            <span>{gallery[slide][1]}</span>
-            {gallery.length > 1 && (
-              <div className="controls">
-                <button
-                  className="circle"
-                  onClick={() => move(-1)}
-                  aria-label="Previous screen"
-                >
-                  <ChevronLeft />
-                </button>
-                <button
-                  className="circle"
-                  onClick={() => move(1)}
-                  aria-label="Next screen"
-                >
-                  <ChevronRight />
-                </button>
-              </div>
-            )}
+            <span role={multiple ? "status" : undefined} aria-atomic={multiple}>
+              {multiple && <span className="sr-only">Screen {slide + 1} of {gallery.length}. </span>}
+              {gallery[slide][1]}
+            </span>
           </figcaption>
         </figure>
         <div className="case-end">
