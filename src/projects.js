@@ -48,7 +48,7 @@ export const projects = [
     detail:
       "The world is a real-time 3D scene in the browser, and its models are built in code. The server decides movement, combat reach and loot from its own records, so a player can’t fake a position to grab something. Nineteen residents say stranger things as you level up. The game settles purchases on Robinhood Chain without custom contracts. This version has no token, so nobody needs a wallet to play.",
     tools: "Three.js, React Three Fiber, Next.js, TypeScript, SQLite",
-    url: "https://vesta-production-62348668.up.railway.app/",
+    url: "https://playvesta.xyz/",
     alt: "Vesta’s isometric world with buildings, trees and a player character",
     gallery: [["vesta-forest", "The Deep Forest at night, with creatures near the South Gate"]],
   },
