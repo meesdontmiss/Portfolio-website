@@ -21,6 +21,13 @@ export const films = [
     label: "Vector Arena trailer: a glowing blue path crosses a dark arena, then the app shows an example alert.",
   },
   {
+    id: "undertow",
+    name: "Undertow",
+    line: "Launch film for a trading terminal that buys from a fresh wallet.",
+    label:
+      "Undertow launch film: the camera dives past a wallet, a switch and a sealed block to a glowing jellyfish, then follows the money back up.",
+  },
+  {
     id: "arbor",
     name: "Arbor",
     line: "Teaser for token launches that anyone can verify in their browser.",
@@ -38,5 +45,12 @@ export const films = [
     name: "Satforge",
     line: "Launch film for a project that budgets creator fees for Bitcoin mining power.",
     label: "Satforge launch film: molten metal and mining hardware lead to the Satforge coin.",
+  },
+  {
+    id: "equityfi",
+    name: "EquityFi",
+    line: "Film explaining how a staking service splits its rewards.",
+    label:
+      "EquityFi film: purple liquid pours evenly into two bowls, a vault stands open and the EquityFi mark lights up.",
   },
 ];
