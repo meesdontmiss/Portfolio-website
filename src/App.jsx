@@ -563,20 +563,11 @@ export default function App() {
             </li>
             <li className="arrive">
               <span className="mono">2019 to now</span>
-              <h3>Freelance web designer and developer</h3>
+              <h3>Contracted work and development</h3>
               <p>
                 Seven years of leading client projects from the first conversation to launch. I define the requirements,
                 present the design options, run the revisions and deliver.
               </p>
-              <ul>
-                <li>
-                  <b>Frugal MacDoogal</b> Took the retail website from client brief to launch.
-                </li>
-                <li>
-                  <b>LGO Hospitality</b> Diagnosed playback problems across its restaurant sites by comparing how they
-                  behaved on different devices.
-                </li>
-              </ul>
             </li>
             <li className="arrive">
               <span className="mono">What I work with</span>
