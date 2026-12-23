@@ -1,22 +1,9 @@
-import {
-  AudioLines,
-  MoonStar,
-  SearchCheck,
-  Sunset,
-  Boxes,
-  Cpu,
-  Gamepad2,
-  HandHeart,
-  Network,
-} from "lucide-react";
-
 export const projects = [
   {
     id: "boss",
     name: "BOSS",
-    Icon: AudioLines,
     type: "Live voice agent",
-    headline: "An AI you can talk to.",
+    headline: "An AI you can talk to",
     summary:
       "BOSS is a voice character in a 3D office. Talk to him in your browser and he answers out loud, in character.",
     detail:
@@ -28,21 +15,19 @@ export const projects = [
   {
     id: "nightshift",
     name: "Nightshift",
-    Icon: MoonStar,
     type: "Coding agent",
-    headline: "An agent that tests its own code.",
+    headline: "An agent that tests its own code",
     summary:
       "Give Nightshift a JavaScript task and a few examples. A self-hosted model writes the function, runs it against the examples and revises failed attempts, up to three rounds.",
     detail:
       "Qwen2.5-Coder runs inside the app, so there is no outside model API. Generated code runs in a QuickJS WebAssembly sandbox with memory and instruction limits, in a process with no app credentials. A second process repeats the checks that pass. The agent is one part of a larger tool for funding GitHub projects on Solana.",
     tools: "Qwen2.5-Coder, node-llama-cpp, QuickJS, Node.js, PostgreSQL",
     url: "https://nightshift-production-b7d1f7e4.up.railway.app/agents",
-    alt: "Nightshift page for assigning a coding task to the agent",
+    alt: "A Nightshift run showing the first attempt, with one failed check and one passed",
   },
   {
     id: "shipcommit",
     name: "Ship & Commit",
-    Icon: SearchCheck,
     type: "Evidence-checking agent",
     headline: "Did the project do what it promised?",
     summary:
@@ -51,14 +36,14 @@ export const projects = [
       "The agent returns structured JSON with a confidence score and cited sources. I kept untrusted page text separate from its instructions to resist prompt injection. If confidence is low or the evidence can’t be verified, the answer is “uncertain” instead of an approval.",
     tools: "Anthropic and OpenAI-compatible models, Next.js, TypeScript, PostgreSQL",
     url: "https://shipandcommit.xyz/",
-    alt: "Ship & Commit homepage",
+    alt: "Ship & Commit page where creators commit to milestones",
   },
   {
     id: "foundry",
+    line: "A store where people play indie games in the browser and studios publish them.",
     name: "Foundry",
-    Icon: Gamepad2,
     type: "Indie game store",
-    headline: "A storefront for indie studios.",
+    headline: "A storefront for indie studios",
     summary:
       "Foundry lets players try free games in their browser and save them to a personal library. Studios submit games for review and set revenue shares for their team.",
     detail:
@@ -69,10 +54,10 @@ export const projects = [
   },
   {
     id: "goodneighbor",
+    line: "One searchable list of what local charities need, down to the towels.",
     name: "Goodneighbor",
-    Icon: HandHeart,
     type: "Donation directory",
-    headline: "Where to donate everyday essentials.",
+    headline: "Where to donate everyday essentials",
     summary:
       "Goodneighbor helps donors find organizations that need items like towels or diapers. Each listing links to the organization’s own wish list and delivery instructions.",
     detail:
@@ -82,11 +67,11 @@ export const projects = [
   },
   {
     id: "horizon",
+    line: "An agency site that takes visitors from the work to a finished brief.",
     name: "Horizon",
     fullName: "Horizon Media Group",
-    Icon: Sunset,
     type: "Marketing agency",
-    headline: "From campaign gallery to client brief.",
+    headline: "From campaign gallery to client brief",
     summary:
       "Horizon Media Group showcases branding, film and web projects. Prospective clients can browse campaigns, select services and send the agency a brief with their goals and budget.",
     detail:
@@ -100,10 +85,10 @@ export const projects = [
   },
   {
     id: "satforge",
+    line: "A public ledger that follows creator fees into rented Bitcoin mining power.",
     name: "Satforge",
-    Icon: Cpu,
     type: "Bitcoin mining",
-    headline: "Mining funded by creator fees.",
+    headline: "Mining funded by creator fees",
     summary:
       "Satforge uses a token creator’s Pump.fun fees as the budget for renting Bitcoin mining power. The goal is to share any net proceeds with eligible holders as xBTC on Solana.",
     detail:
@@ -114,8 +99,8 @@ export const projects = [
   },
   {
     id: "arbor",
+    line: "Signed token launches that anyone can verify in their browser.",
     name: "Arbor",
-    Icon: Network,
     type: "Token launchpad",
     headline: "Who signed this token launch?",
     summary:
@@ -131,10 +116,10 @@ export const projects = [
   },
   {
     id: "equityfi",
+    line: "A staking dashboard that shows how each reward pool would be split.",
     name: "EquityFi",
-    Icon: Boxes,
     type: "Solana staking",
-    headline: "How staking rewards are split.",
+    headline: "How staking rewards are split",
     summary:
       "EquityFi lets EQT holders track staked tokens and withdrawal requests. Its calculator shows how much of a funded SPYon reward pool each person would receive based on their stake.",
     detail:

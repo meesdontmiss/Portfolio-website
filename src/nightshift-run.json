@@ -1,0 +1,68 @@
+{
+  "date": "December 22, 2026",
+  "seconds": 123,
+  "task": {
+    "goal": "Shorten text to at most the limit without cutting a word in half. Add a single \"…\" when text was removed. The \"…\" counts toward the limit.",
+    "signature": "truncate(text, limit)",
+    "cases": [
+      {
+        "args": [
+          "Ship it tonight",
+          10
+        ],
+        "expected": "Ship it…"
+      },
+      {
+        "args": [
+          "Ship it",
+          10
+        ],
+        "expected": "Ship it"
+      },
+      {
+        "args": [
+          "One two three",
+          8
+        ],
+        "expected": "One two…"
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "code": "function truncate(text, limit) {\n  let result = text.slice(0, limit);\n  if (result.length < text.length) {\n    result += '…';\n  }\n  return result;\n}",
+      "rows": [
+        {
+          "pass": false,
+          "actual": "Ship it to…"
+        },
+        {
+          "pass": true,
+          "actual": "Ship it"
+        },
+        {
+          "pass": false,
+          "actual": "One two …"
+        }
+      ]
+    },
+    {
+      "code": "function truncate(text, limit) {\n    let result = '';\n    let words = text.split(' ');\n\n    for (let i = 0; i < words.length; i++) {\n        if (result.length + words[i].length + 1 <= limit) {\n            result += words[i] + ' ';\n        } else {\n            result = result.slice(0, result.length - 1) + '…';\n            break;\n        }\n    }\n\n    return result.trim();\n}",
+      "rows": [
+        {
+          "pass": true,
+          "actual": "Ship it…"
+        },
+        {
+          "pass": true,
+          "actual": "Ship it"
+        },
+        {
+          "pass": true,
+          "actual": "One two…"
+        }
+      ],
+      "replayed": true
+    }
+  ]
+}

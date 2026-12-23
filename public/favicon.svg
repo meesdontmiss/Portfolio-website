@@ -1,6 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Misael De Jesus">
-  <defs><linearGradient id="ink" x2="1" y2="1">
-    <stop stop-color="#62caff"/><stop offset="1" stop-color="#74f7c6"/>
-  </linearGradient></defs>
-  <path d="M12 47V23a10 10 0 0 1 20 0v24V23a10 10 0 0 1 20 0v24" transform="rotate(-10 32 32)" stroke="url(#ink)" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <style>@media(prefers-color-scheme:dark){path{stroke:#fff}}</style>
+  <path d="M12 47V23a10 10 0 0 1 20 0v24V23a10 10 0 0 1 20 0v24" transform="rotate(-10 32 32)" stroke="#12141a" stroke-width="9" fill="none" stroke-linecap="round"/>
 </svg>
