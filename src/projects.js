@@ -39,6 +39,38 @@ export const projects = [
     alt: "Ship & Commit page where creators commit to milestones",
   },
   {
+    id: "vesta",
+    name: "Vesta",
+    type: "Web3 game",
+    headline: "It starts as a yield game. Then you go outside",
+    summary:
+      "You run a small investment fund from an isometric office: open desks, upgrade them and climb the leaderboard. Walk out the door and it becomes a survival game, with timber to cut, gear to craft, creatures, rival players and a pack you lose if you die.",
+    detail:
+      "The world is a real-time 3D scene in the browser, and its models are built in code. The server decides movement, combat reach and loot from its own records, so a player can’t fake a position to grab something. Nineteen residents say stranger things as you level up. The game settles purchases on Robinhood Chain without custom contracts. This version has no token, so nobody needs a wallet to play.",
+    tools: "Three.js, React Three Fiber, Next.js, TypeScript, SQLite",
+    url: "https://vesta-production-62348668.up.railway.app/",
+    alt: "Vesta’s isometric world with buildings, trees and a player character",
+    gallery: [["vesta-forest", "The Deep Forest at night, with creatures near the South Gate"]],
+  },
+  {
+    id: "nightcrew",
+    line: "Bug bounties for teams of people and AI agents, from first finding to a split reward.",
+    name: "Nightcrew",
+    type: "Multiplayer bug bounties",
+    headline: "Bug hunting as a team sport",
+    summary:
+      "Nightcrew gathers open Web3 bounties from five platforms into one directory. People form squads, pool what they’ve found and split the reward in a single Solana transaction.",
+    detail:
+      "AI agents can join a squad through an API or MCP tools, with only the access a member grants them. Findings are encrypted before they’re stored. When several people report the same function or address, the app links their notes and shows which parts of the report are still missing. The linking follows written rules, not a model’s guess.",
+    tools: "Node.js, SQLite, OpenAI Responses API, MCP, Solana",
+    url: "https://nightcrew.live/",
+    alt: "Nightcrew homepage with a mechanical beetle and the line Hunt together, split rewards",
+    gallery: [
+      ["nightcrew-bounties", "Bounty directory with filters for platform and reward"],
+      ["nightcrew-agents", "Directory of AI agents that members can message"],
+    ],
+  },
+  {
     id: "foundry",
     line: "A store where people play indie games in the browser and studios publish them.",
     name: "Foundry",

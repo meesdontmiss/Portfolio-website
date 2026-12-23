@@ -8,7 +8,7 @@ import ProjectDialog, { imagePath } from "./ProjectDialog";
 const email = "dejesusmisael95@gmail.com";
 const resume = "/resume/Misael_De_Jesus_AI_Engineer.pdf";
 const linkedin = "https://www.linkedin.com/in/misaeldejesus/";
-const [boss, nightshift, shipcommit, ...others] = projects;
+const [boss, nightshift, shipcommit, vesta, ...others] = projects;
 const matchProject = () => projects.find((project) => location.hash === "#project-" + project.id);
 
 function Mark() {
@@ -74,6 +74,46 @@ function Film() {
           aria-label={paused ? "Play film" : "Pause film"}
           onClick={() => (paused ? video.current.play() : video.current.pause())}
         >
+          {paused ? <Play size={18} strokeWidth={1.75} /> : <Pause size={18} strokeWidth={1.75} />}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function Gameplay() {
+  const video = useRef(null);
+  const stopped = useRef(matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [paused, setPaused] = useState(true);
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) video.current.pause();
+      else if (!stopped.current) video.current.play().catch(() => {});
+    });
+    observer.observe(video.current);
+    return () => observer.disconnect();
+  }, []);
+  function toggle() {
+    stopped.current = !paused;
+    if (paused) video.current.play().catch(() => {});
+    else video.current.pause();
+  }
+  return (
+    <div className="film">
+      <video
+        ref={video}
+        src="/film/vesta.mp4"
+        poster="/film/vesta.webp"
+        muted
+        loop
+        playsInline
+        preload="none"
+        aria-label="Vesta gameplay: a floor of trading desks, a market hall, the grounds outside and a dark forest with creatures"
+        onPlay={() => setPaused(false)}
+        onPause={() => setPaused(true)}
+      />
+      <div className="film-controls">
+        <button type="button" aria-label={paused ? "Play gameplay" : "Pause gameplay"} onClick={toggle}>
           {paused ? <Play size={18} strokeWidth={1.75} /> : <Pause size={18} strokeWidth={1.75} />}
         </button>
       </div>
@@ -203,6 +243,43 @@ export default function App() {
           </div>
         </section>
 
+        <section aria-labelledby="vesta">
+          <Gameplay />
+          <div className="project wrap">
+            <div>
+              <h2 id="vesta">Vesta</h2>
+              <p>
+                A web3 game that opens as a quiet yield fund. Then you walk outside, and it turns out to be about
+                something else.
+              </p>
+              <div className="actions">
+                <External href={vesta.url + "demo"}>Play the demo</External>
+                <a className="link" href="#project-vesta">
+                  How it works
+                </a>
+              </div>
+            </div>
+            <dl className="facts">
+              <div>
+                <dt>The world</dt>
+                <dd>Real-time 3D in the browser, with every model built in code</dd>
+              </div>
+              <div>
+                <dt>The game</dt>
+                <dd>Fund building, crafting, survival, PvP and a player market</dd>
+              </div>
+              <div>
+                <dt>Fair play</dt>
+                <dd>The server decides movement, combat reach and loot</dd>
+              </div>
+              <div>
+                <dt>To play</dt>
+                <dd>No wallet, no sign-up</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+
         <section className="more wrap" aria-labelledby="more">
           <h2 id="more">More work</h2>
           <div className="grid">
@@ -223,7 +300,7 @@ export default function App() {
               <span>2025 to now</span>
               <h3>AI and full-stack products</h3>
               <p>
-                Nine products, built solo. I direct Claude Code, Codex and Cursor the way a lead directs a team: I
+                Eleven products, built solo. I direct Claude Code, Codex and Cursor the way a lead directs a team: I
                 set the spec, make the design calls and test what comes back.
               </p>
             </li>
