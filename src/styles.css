@@ -90,6 +90,7 @@ h1,
 h2,
 .verdict-result strong,
 .email {
+  overflow-wrap: anywhere;
   font-stretch: 78%;
   font-weight: 500;
   letter-spacing: -0.025em;
