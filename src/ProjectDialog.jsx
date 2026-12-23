@@ -8,7 +8,7 @@ const matchProject = () => projects.find((p) => location.hash === "#project-" + 
 const ratio = (id) =>
   id.startsWith("horizon")
     ? "1440/936"
-    : id === "shipcommit"
+    : id.startsWith("shipcommit")
       ? "16/9"
       : id === "goodneighbor"
         ? "1440/1100"

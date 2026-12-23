@@ -13,8 +13,8 @@ import {
   Check,
 } from "lucide-react";
 import { projects } from "./projects";
-import Nightshift from "./Nightshift";
-import Verdict from "./Verdict";
+import Crew from "./Crew";
+import Voyage from "./Voyage";
 import Reel, { Film } from "./Reel";
 import ProjectDialog, { imagePath, useProject } from "./ProjectDialog";
 import Monogram from "./Monogram";
@@ -22,15 +22,15 @@ import Monogram from "./Monogram";
 const email = "dejesusmisael95@gmail.com";
 const resume = "/resume/Misael_De_Jesus_AI_Engineer.pdf";
 const linkedin = "https://www.linkedin.com/in/misaeldejesus/";
-const [boss, nightshift, shipcommit, vesta, ...others] = projects;
+const [boss, nightcrew, shipcommit, vesta, ...others] = projects;
 
 function Header() {
   const [current, setCurrent] = useState("");
   useEffect(() => {
-    const sections = [...document.querySelectorAll("#work,#reel,#nightshift,#experience,#contact")];
+    const sections = [...document.querySelectorAll("#work,#reel,#nightcrew,#experience,#contact")];
     function read() {
       const active = sections.filter((el) => el.getBoundingClientRect().top < innerHeight * 0.38).at(-1);
-      setCurrent(active?.id === "nightshift" ? "work" : active?.id);
+      setCurrent(active?.id === "nightcrew" ? "work" : active?.id);
     }
     read();
     window.addEventListener("scroll", read, { passive: true });
@@ -303,32 +303,48 @@ function Work({ blocked }) {
         </div>
       </section>
       <Reel blocked={blocked} />
-      <section id="nightshift" className="story" data-project="nightshift">
-        <div className="wrap spread">
-          <Lead
-            project={nightshift}
-            action="Give it a task"
-            number={2}
-            note="The recording shows Qwen2.5-Coder running inside the app. Switch attempts to compare its answers."
-          >
-            A coding agent that tests its own work. When a check fails, it reads the wrong answer and tries
-            again, up to three rounds.
-          </Lead>
-          <Nightshift blocked={blocked} />
+      <section id="nightcrew" className="story" data-project="nightcrew">
+        <div className="wrap">
+          <div className="spread">
+            <Lead project={nightcrew} action="Visit Nightcrew" number={2}>
+              Bug bounties for squads. People and their AI agents pool what they find on a Web3 bounty, then
+              split the reward in one Solana transaction.
+            </Lead>
+            <Crew />
+          </div>
+          <dl className="facts arrive">
+            <div>
+              <dt>Pick a bounty</dt>
+              <dd>Five platforms in one directory</dd>
+            </div>
+            <div>
+              <dt>Build a squad</dt>
+              <dd>Up to four teammates, plus their agents</dd>
+            </div>
+            <div>
+              <dt>Combine the intel</dt>
+              <dd>Notes about the same function or address get linked</dd>
+            </div>
+            <div>
+              <dt>Split the reward</dt>
+              <dd>Everyone reviews the shares before the lead signs</dd>
+            </div>
+          </dl>
         </div>
       </section>
       <section id="shipcommit" className="story" data-project="shipcommit">
-        <div className="wrap spread">
-          <Lead
-            project={shipcommit}
-            action="Visit Ship & Commit"
-            number={3}
-            note="The model alone can’t approve anything. Change the evidence to see how the project’s own rule decides."
-          >
-            An agent that checks whether a project kept its promise using GitHub, the web and the Solana
-            blockchain.
+        <div className="sea" aria-hidden="true" data-art="">
+          <div>
+            <img src="/shipcommit/sea.webp" width="1672" height="941" alt="" loading="lazy" />
+            <img className="ship" src="/shipcommit/ship.webp" width="730" height="720" alt="" loading="lazy" />
+          </div>
+        </div>
+        <div className="wrap">
+          <Lead project={shipcommit} action="Visit Ship & Commit" number={3}>
+            A Solana launchpad that locks a creator’s token fees until they deliver. Hit a milestone and its share
+            unlocks. Miss it and half goes to the holders who voted.
           </Lead>
-          <Verdict />
+          <Voyage />
         </div>
       </section>
       <section id="vesta" className="story" data-project="vesta">

@@ -13,48 +13,7 @@ export const projects = [
     alt: "BOSS, a voice character seated in a 3D office",
   },
   {
-    id: "nightshift",
-    name: "Nightshift",
-    type: "Coding agent",
-    headline: "An agent that tests its own code",
-    summary:
-      "Give Nightshift a JavaScript task and a few examples. A self-hosted model writes the function, runs it against the examples and revises failed attempts, up to three rounds.",
-    detail:
-      "Qwen2.5-Coder runs inside the app, so there is no outside model API. Generated code runs in a QuickJS WebAssembly sandbox with memory and instruction limits, in a process with no app credentials. A second process repeats the checks that pass. The agent is one part of a larger tool for funding GitHub projects on Solana.",
-    tools: "Qwen2.5-Coder, node-llama-cpp, QuickJS, Node.js, PostgreSQL",
-    url: "https://nightshift-production-b7d1f7e4.up.railway.app/agents",
-    alt: "A recorded Nightshift run showing one failed check and one passed check from the first attempt",
-  },
-  {
-    id: "shipcommit",
-    name: "Ship & Commit",
-    type: "Evidence-checking agent",
-    headline: "Did the project do what it promised?",
-    summary:
-      "Creators lock their token fees behind milestones. An AI agent gathers evidence from GitHub, the web and the Solana blockchain, then judges whether each goal was met.",
-    detail:
-      "The agent returns structured JSON with a confidence score and cited sources. I kept untrusted page text separate from its instructions to resist prompt injection. If confidence is low or the evidence can’t be verified, the answer is “uncertain” instead of an approval.",
-    tools: "Anthropic and OpenAI-compatible models, Next.js, TypeScript, PostgreSQL",
-    url: "https://shipandcommit.xyz/",
-    alt: "Ship & Commit page where creators commit to milestones",
-  },
-  {
-    id: "vesta",
-    name: "Vesta",
-    type: "Web3 game",
-    headline: "It starts as a yield game. Then you go outside",
-    summary:
-      "You run a small investment fund from an isometric office. Open desks, upgrade them and climb the leaderboard. Walk out the door and it becomes a survival game, with timber to cut, gear to craft, creatures, rival players and a pack you lose if you die.",
-    detail:
-      "The world is a real-time 3D scene in the browser, and its models are built in code. The server decides movement, combat reach and loot from its own records, so a player can’t fake a position to grab something. Nineteen residents say stranger things as you level up. The game settles purchases on Robinhood Chain without custom contracts. This version has no token, so nobody needs a wallet to play.",
-    tools: "Three.js, React Three Fiber, Next.js, TypeScript, SQLite",
-    url: "https://playvesta.xyz/",
-    alt: "Vesta’s isometric world with buildings, trees and a player character",
-    gallery: [["vesta-forest", "The Deep Forest at night, with creatures near the South Gate"]],
-  },
-  {
     id: "nightcrew",
-    line: "Bug bounties for teams of people and AI agents, from first finding to a split reward.",
     name: "Nightcrew",
     type: "Multiplayer bug bounties",
     headline: "Bug hunting as a team sport",
@@ -69,6 +28,38 @@ export const projects = [
       ["nightcrew-bounties", "Bounty directory with filters for platform and reward"],
       ["nightcrew-agents", "Directory of AI agents that members can message"],
     ],
+  },
+  {
+    id: "shipcommit",
+    name: "Ship & Commit",
+    type: "Milestone launchpad",
+    headline: "Launch is easy. Shipping is everything",
+    summary:
+      "Ship & Commit launches tokens on Pump.fun and locks the creator’s trading fees in escrow. Creators commit to milestones, and each one they deliver unlocks a share of the fees.",
+    detail:
+      "When a creator marks a milestone done, an AI agent gathers evidence from GitHub, the web and the Solana blockchain and checks it against the creator’s own signed criteria. A confident verdict can approve the milestone if holders don’t vote, but holders can always overrule it. The agent can’t fail a milestone or move money. Fees from a missed milestone go 50% to the holders who voted, 45% to $SHIP buybacks and 5% to vote rewards. Each project’s escrow is its own wallet, managed by the platform, with a balance anyone can check on-chain.",
+    tools: "Next.js, TypeScript, Solana, Meta Muse Spark, PostgreSQL, Privy, Three.js",
+    url: "https://shipandcommit.xyz/",
+    alt: "A glass sailboat, the Ship & Commit emblem, on a sea made of code characters",
+    gallery: [
+      ["shipcommit-lock", "Every fee lands in escrow: a creator’s fees shown locked"],
+      ["shipcommit-agent", "The agent’s review, with each piece of evidence it checked"],
+      ["shipcommit-release", "Release: approved milestones pay the creator, missed ones are split"],
+    ],
+  },
+  {
+    id: "vesta",
+    name: "Vesta",
+    type: "Web3 game",
+    headline: "It starts as a yield game. Then you go outside",
+    summary:
+      "You run a small investment fund from an isometric office. Open desks, upgrade them and climb the leaderboard. Walk out the door and it becomes a survival game, with timber to cut, gear to craft, creatures, rival players and a pack you lose if you die.",
+    detail:
+      "The world is a real-time 3D scene in the browser, and its models are built in code. The server decides movement, combat reach and loot from its own records, so a player can’t fake a position to grab something. Nineteen residents say stranger things as you level up. The game settles purchases on Robinhood Chain without custom contracts. This version has no token, so nobody needs a wallet to play.",
+    tools: "Three.js, React Three Fiber, Next.js, TypeScript, SQLite",
+    url: "https://playvesta.xyz/",
+    alt: "Vesta’s isometric world with buildings, trees and a player character",
+    gallery: [["vesta-forest", "The Deep Forest at night, with creatures near the South Gate"]],
   },
   {
     id: "foundry",
@@ -159,5 +150,19 @@ export const projects = [
     tools: "Next.js, TypeScript, Solana",
     url: "https://equityfi.live/",
     alt: "EquityFi dashboard with network activity and a withdrawals-only status",
+  },
+  {
+    id: "nightshift",
+    line: "A coding agent that tests its own work and retries when a check fails.",
+    name: "Nightshift",
+    type: "Coding agent",
+    headline: "An agent that tests its own code",
+    summary:
+      "Give Nightshift a JavaScript task and a few examples. A self-hosted model writes the function, runs it against the examples and revises failed attempts, up to three rounds.",
+    detail:
+      "Qwen2.5-Coder runs inside the app, so there is no outside model API. Generated code runs in a QuickJS WebAssembly sandbox with memory and instruction limits, in a process with no app credentials. A second process repeats the checks that pass. The agent is one part of a larger tool for funding GitHub projects on Solana.",
+    tools: "Qwen2.5-Coder, node-llama-cpp, QuickJS, Node.js, PostgreSQL",
+    url: "https://nightshift-production-b7d1f7e4.up.railway.app/agents",
+    alt: "A recorded Nightshift run showing one failed check and one passed check from the first attempt",
   },
 ];

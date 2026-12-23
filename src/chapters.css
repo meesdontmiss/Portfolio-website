@@ -1,0 +1,555 @@
+/* Nightcrew: its own black, orange and machined beetle. */
+.member0 {
+  --tint: #ff6326;
+}
+.member1 {
+  --tint: #f0f2f5;
+}
+.member2 {
+  --tint: #a9b9d5;
+}
+#nightcrew {
+  --accent: #ff6b30;
+  --soft: #b9bdc6;
+  background: #0a0b0e;
+  overflow: clip;
+}
+#nightcrew .spread {
+  grid-template-columns: 33% 65%;
+}
+#nightcrew .lead {
+  z-index: 2;
+}
+#nightcrew .outline:hover {
+  color: #0a0b0e;
+}
+.crew {
+  margin-right: -5vw;
+}
+.crew-stage {
+  --dx: 0;
+  --dy: 0;
+  position: relative;
+  aspect-ratio: 3/2;
+  container-type: inline-size;
+}
+.crew-ring {
+  position: absolute;
+  height: 100%;
+  left: 50%;
+  top: 0;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+}
+.crew-ticks {
+  transform-origin: center;
+  animation: revolve 110s linear infinite;
+}
+@keyframes revolve {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.crew-arc {
+  stroke: var(--tint);
+  stroke-width: 2.4;
+  transition:
+    stroke-dasharray 0.4s var(--ease),
+    stroke-dashoffset 0.4s var(--ease),
+    stroke-width 0.3s,
+    opacity 0.3s;
+}
+.crew-arc[data-focus="false"] {
+  opacity: 0.2;
+}
+.crew-arc[data-focus="true"] {
+  stroke-width: 6;
+}
+.crew-stag {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  mask-image:
+    radial-gradient(ellipse 62% 78% at 55% 54%, #000 48%, #000b 66%, transparent 92%),
+    linear-gradient(90deg, transparent, #000 18%, #000 88%, transparent),
+    linear-gradient(transparent, #000 10%, #000 88%, transparent);
+  mask-composite: intersect;
+  transform: translate3d(calc(var(--dx) * 11px), calc(var(--dy) * 9px), 0);
+  transition: transform 0.5s var(--ease);
+}
+.crew-stag img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.crew-stag i {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  mix-blend-mode: overlay;
+  transition: opacity 0.4s;
+  background: radial-gradient(
+    ellipse 24% 45% at calc(var(--dx) * 50% + 50%) calc(var(--dy) * 50% + 50%),
+    #fff6,
+    transparent
+  );
+}
+.crew-stage:hover .crew-stag i {
+  opacity: 1;
+}
+.crew-tag {
+  position: absolute;
+  display: flex;
+  align-items: flex-start;
+  min-height: 44px;
+  color: var(--tint);
+  transform: translate3d(calc(var(--dx) * var(--sway)), calc(var(--dy) * var(--sway)), 0);
+  transition: transform 0.6s var(--ease);
+}
+.crew-tag svg {
+  width: 21px;
+  height: 21px;
+}
+.crew-tag > span {
+  margin-top: 15px;
+  display: flex;
+  gap: 8px;
+  padding: 8px 11px;
+  border-radius: 3px 8px 8px;
+  background: var(--tint);
+  color: #0c1014;
+  font-size: 15px;
+  line-height: 1.15;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.crew-tag b {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  border-left: 1px solid #14151849;
+  padding-left: 8px;
+}
+.crew-tag.member0 {
+  --sway: 17px;
+  left: 14%;
+  top: 9%;
+}
+.crew-tag.member1 {
+  --sway: -17px;
+  right: 11%;
+  top: 60%;
+}
+.crew-tag.member2 {
+  --sway: 23px;
+  left: 14%;
+  top: 80%;
+}
+.crew-split {
+  width: min(560px, 74%);
+  margin: 12px auto 0;
+}
+.crew-split-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  font-size: 15px;
+  color: var(--soft);
+}
+.crew-split-head button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 540;
+}
+.crew-split-head svg {
+  color: var(--accent);
+  transition: transform 0.4s var(--ease);
+}
+.crew-split-head button[aria-pressed="true"] svg {
+  transform: rotate(180deg);
+}
+.crew-bar {
+  position: relative;
+  display: flex;
+  height: 44px;
+  align-items: center;
+}
+.crew-bar i {
+  height: 12px;
+  background: var(--tint);
+  transition: width 0.25s var(--ease);
+}
+.crew-bar i:first-child {
+  border-radius: 8px 0 0 8px;
+}
+.crew-bar i.member2 {
+  border-radius: 0 8px 8px 0;
+}
+.crew-bar span {
+  position: absolute;
+  top: 0;
+  width: 44px;
+  height: 44px;
+  margin-left: -22px;
+  cursor: ew-resize;
+  touch-action: none;
+  transition: left 0.25s var(--ease);
+}
+.crew-bar span:before {
+  content: "";
+  position: absolute;
+  inset: 6px 15px;
+  border-radius: 8px;
+  background: #fff;
+  border: 4px solid #0a0b0e;
+  transition: inset 0.2s;
+}
+.crew-bar span:is(:hover, :active, :focus-visible):before {
+  inset: 3px 13px;
+}
+#nightcrew .facts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3%;
+  margin-top: clamp(36px, 4vw, 70px);
+}
+#nightcrew .facts div {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+#nightcrew .facts dt {
+  font-size: 19px;
+  margin-bottom: 6px;
+}
+
+/* Ship & Commit: the glass ship on its sea of data. */
+#shipcommit {
+  --accent: #141414;
+  --soft: #4a4757;
+  --line: #1414141f;
+  --ink: #141414;
+  color: #141414;
+  color-scheme: light;
+  background: #f1ebee;
+  overflow: clip;
+}
+#shipcommit .outline:hover {
+  color: #fff;
+}
+#shipcommit h2 {
+  font-size: clamp(46px, 5.08vw, 88px);
+}
+.sea {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 50%;
+  width: max(100%, 1240px);
+  transform: translateX(-50%);
+  aspect-ratio: 1672/941;
+  mask-image: linear-gradient(#000 78%, transparent);
+}
+.sea img {
+  width: 100%;
+  height: 100%;
+}
+.sea .ship {
+  position: absolute;
+  left: 46.651%;
+  top: 0;
+  width: 43.66%;
+  height: 76.514%;
+  transform-origin: 48% 92%;
+  animation: sail 9s ease-in-out infinite alternate;
+}
+@keyframes sail {
+  from {
+    transform: translateY(-3px) rotate(-0.7deg);
+  }
+  to {
+    transform: translateY(4px) rotate(0.8deg);
+  }
+}
+#shipcommit .lead {
+  width: 41%;
+  padding-bottom: clamp(90px, 12.4vw, 215px);
+}
+.voyage {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr 1.12fr;
+  border-radius: 24px;
+  background: #ffffffb8;
+  backdrop-filter: blur(22px) saturate(1.2);
+  box-shadow:
+    0 34px 70px -30px #5c4f7a59,
+    inset 0 0 0 1px #ffffffd9;
+}
+.voyage section {
+  padding: clamp(22px, 2.3vw, 36px);
+  min-width: 0;
+}
+.voyage section + section {
+  border-left: 1px solid var(--line);
+}
+.voyage h3 {
+  font-size: 24px;
+}
+.voyage p {
+  font-size: 16px;
+  line-height: 1.42;
+  margin-top: 8px;
+  min-height: 4.3em;
+}
+.voyage-lock {
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  gap: 18px;
+  align-items: center;
+  margin-top: 16px;
+}
+.voyage-lock img {
+  border-radius: 14px;
+  height: auto;
+}
+.voyage-lock span {
+  font-size: 15px;
+  color: var(--soft);
+}
+.voyage-lock output {
+  display: block;
+  font-size: clamp(28px, 2.6vw, 42px);
+  letter-spacing: -0.055em;
+  line-height: 1.2;
+  font-weight: 560;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.voyage-lock input {
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  background: linear-gradient(90deg, #141414 var(--value), #1414142b var(--value)) center/100% 4px no-repeat;
+  cursor: pointer;
+}
+.voyage-lock input::-webkit-slider-thumb {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #141414;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 8px #0004;
+}
+.voyage-lock input::-moz-range-thumb {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #141414;
+  border: 3px solid #fff;
+}
+.voyage fieldset + fieldset {
+  margin-top: 14px;
+}
+.voyage fieldset {
+  min-width: 0;
+}
+.voyage fieldset:first-of-type {
+  margin-top: 14px;
+}
+.voyage legend {
+  font-size: 15px;
+  color: var(--soft);
+  padding: 0 0 7px;
+}
+.voyage-choice {
+  display: flex;
+  padding: 4px;
+  border-radius: 14px;
+  background: #1414140f;
+}
+.voyage-choice label {
+  flex: 1;
+  position: relative;
+  cursor: pointer;
+}
+.voyage-choice input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.voyage-choice span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 540;
+  white-space: nowrap;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.voyage-choice label:hover span {
+  background: #fff9;
+}
+.voyage-choice input:checked + span {
+  background: #141414;
+  color: #fff;
+}
+.voyage-choice input:focus-visible + span {
+  outline: 2px solid #141414;
+  outline-offset: 2px;
+}
+.voyage p.voyage-result {
+  color: #141414;
+  animation: enter 0.4s var(--ease);
+}
+.voyage-result b {
+  display: block;
+  font-size: 21px;
+  letter-spacing: -0.04em;
+  font-weight: 560;
+}
+.voyage-result b:before {
+  content: "";
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-right: 9px;
+  border-radius: 50%;
+  background: #1c9c6f;
+}
+.voyage[data-passed="false"] .voyage-result b:before {
+  background: #d9552f;
+}
+.voyage li {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  font-size: 16px;
+  font-weight: 540;
+  font-variant-numeric: tabular-nums;
+  border-bottom: 1px solid var(--line);
+  color: #6a6673;
+  transition: color 0.3s;
+}
+.voyage li[data-paid="true"] {
+  color: #141414;
+}
+.voyage li i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 3px;
+  border-radius: 3px;
+  background: #141414;
+  transform-origin: left;
+  transition: transform 0.6s var(--ease);
+}
+@media (max-width: 1150px) {
+  .voyage {
+    grid-template-columns: 1fr 1fr;
+  }
+  .voyage section:last-child {
+    grid-column: span 2;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .voyage section:last-child p {
+    min-height: 0;
+  }
+}
+@media (max-width: 960px) {
+  #nightcrew .spread {
+    grid-template-columns: 100%;
+    gap: 20px;
+  }
+  .crew {
+    margin-inline: -4vw;
+  }
+  #nightcrew .facts {
+    grid-template-columns: 1fr 1fr;
+    gap: 26px 24px;
+  }
+}
+@media (max-width: 720px) {
+  .crew {
+    margin-inline: -6vw;
+  }
+  .crew-stage {
+    aspect-ratio: 1.12;
+  }
+  .crew-stag {
+    inset: 0 -9%;
+  }
+  .crew-tag > span {
+    font-size: 13px;
+    padding: 7px 9px;
+  }
+  .crew-tag.member0 {
+    left: 7%;
+    top: 3%;
+  }
+  .crew-tag.member1 {
+    right: 5%;
+    top: 63%;
+  }
+  .crew-tag.member2 {
+    left: 7%;
+    top: 82%;
+  }
+  .crew-split {
+    width: 88%;
+  }
+  #nightcrew .facts dt {
+    font-size: 16px;
+  }
+  #shipcommit {
+    padding-top: 0;
+  }
+  #shipcommit h2 {
+    font-size: 11.4vw;
+  }
+  .sea {
+    position: relative;
+    left: 0;
+    transform: none;
+    width: 100%;
+    aspect-ratio: 1.02;
+    overflow: hidden;
+  }
+  .sea > div {
+    position: absolute;
+    height: 100%;
+    aspect-ratio: 1672/941;
+    right: -14%;
+  }
+  #shipcommit .lead {
+    width: auto;
+    padding-bottom: 32px;
+    margin-top: -14px;
+  }
+  .voyage {
+    display: block;
+    margin-inline: -2vw;
+  }
+  .voyage section + section {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .voyage p {
+    min-height: 0;
+  }
+  .voyage p.voyage-result {
+    min-height: 3.6em;
+  }
+}

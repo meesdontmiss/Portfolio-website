@@ -16,6 +16,9 @@ export function Film({ id, name, label, reel = false, sound = true, blocked }) {
   const [duration, setDuration] = useState(0);
   const [time, setTime] = useState(0);
   const path = (reel ? "/reel/" : "/film/") + id;
+  // The light 720p file plays in the page. Full screen switches to the 1080p master.
+  const [full, setFull] = useState(() => !reel && innerWidth > 900);
+  const resume = useRef(null);
   const [reduced, setReduced] = useState(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
   useEffect(() => {
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -35,7 +38,7 @@ export function Film({ id, name, label, reel = false, sound = true, blocked }) {
           early.disconnect();
         }
       },
-      { rootMargin: "150px 0px" },
+      { rootMargin: "100% 0px" },
     );
     const viewport = new IntersectionObserver(
       ([entry]) => {
@@ -89,23 +92,36 @@ export function Film({ id, name, label, reel = false, sound = true, blocked }) {
   }
   function expand() {
     if (document.fullscreenElement) document.exitFullscreen();
-    else if (frame.current.requestFullscreen) frame.current.requestFullscreen().catch(() => {});
+    else if (frame.current.requestFullscreen) {
+      const el = video.current;
+      if (!full && near) resume.current = { time: el.currentTime, play: !el.paused, muted: el.muted };
+      setFull(true);
+      frame.current.requestFullscreen().catch(() => {});
+    }
     else video.current.webkitEnterFullscreen?.();
   }
   return (
     <div className={"film " + id + "-film"} ref={frame}>
       <video
         ref={video}
-        src={near ? path + ".mp4" : undefined}
+        src={near ? path + (full ? "" : "-sm") + ".mp4" : undefined}
         poster={near ? path + ".webp" : undefined}
         muted={muted}
         playsInline
         loop
-        preload={near ? "metadata" : "none"}
+        preload={visible ? "auto" : near ? "metadata" : "none"}
         aria-label={label}
         onPlaying={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
-        onLoadedMetadata={(e) => setDuration(e.target.duration)}
+        onLoadedMetadata={(e) => {
+          const el = e.target;
+          setDuration(el.duration);
+          if (!resume.current) return;
+          el.currentTime = resume.current.time;
+          el.muted = resume.current.muted;
+          if (resume.current.play) el.play().catch(() => {});
+          resume.current = null;
+        }}
         onTimeUpdate={(e) => setTime(e.target.currentTime)}
         onVolumeChange={(e) => setMuted(e.target.muted)}
         onClick={toggle}

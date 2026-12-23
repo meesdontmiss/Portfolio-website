@@ -671,7 +671,7 @@ nav a[aria-current] {
 }
 @media (min-width: 721px) {
   #boss,
-  #nightshift,
+  #nightcrew,
   #shipcommit,
   #vesta,
   #reel {
@@ -683,7 +683,7 @@ nav a[aria-current] {
 }
 @media (max-width: 720px) {
   #boss,
-  #nightshift,
+  #nightcrew,
   #shipcommit,
   #vesta,
   #reel {
