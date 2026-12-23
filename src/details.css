@@ -74,11 +74,52 @@
   color: var(--mint);
   margin-bottom: 14px;
 }
-#experience li {
+#experience ol > li {
   padding: 28px 0;
   border-top: 1px solid var(--line);
 }
-#experience li:last-child {
+#experience .pitch p {
+  font-size: clamp(21px, 1.85vw, 31px);
+  line-height: 1.32;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  margin: 0 0 30px;
+  max-width: 21em;
+}
+#experience ol p {
+  max-width: 36em;
+}
+#experience ul {
+  margin-top: 18px;
+  display: grid;
+  gap: 14px;
+}
+#experience ul li {
+  color: var(--soft);
+  text-wrap: pretty;
+  max-width: 36em;
+}
+#experience ul b {
+  display: block;
+  color: var(--ink);
+  font-weight: 560;
+  letter-spacing: -0.025em;
+}
+#experience dl {
+  display: grid;
+  gap: 14px;
+}
+#experience dt {
+  font-weight: 560;
+  letter-spacing: -0.025em;
+}
+@media (min-width: 961px) {
+  #experience .pitch {
+    position: sticky;
+    top: clamp(110px, 18vh, 200px);
+  }
+}
+#experience ol > li:last-child {
   padding-bottom: 0;
 }
 footer {
@@ -97,19 +138,35 @@ footer .wrap {
 footer .wrap > div {
   padding-block: var(--space);
 }
-footer img {
+footer .wrap > .boss-watch {
+  position: relative;
+  align-self: end;
+  padding: 0;
+}
+.boss-watch img {
   width: 100%;
   height: auto;
 }
+.boss-watch canvas {
+  position: absolute;
+  top: -6.993%;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 1260/880;
+  opacity: 0;
+}
+.boss-watch[data-live="true"] canvas {
+  opacity: 1;
+}
 @supports (animation-timeline: view()) {
-  footer img {
+  .boss-watch {
     animation: rise-in linear both;
     animation-timeline: view();
     animation-range: entry 0% entry 94%;
   }
   @keyframes rise-in {
     from {
-      transform: translateY(18%) rotate(6deg);
+      transform: translateY(18%);
     }
   }
 }
@@ -294,8 +351,8 @@ html[data-passage="out"]::view-transition-old(root) {
   footer .wrap > div {
     padding-bottom: 0;
   }
-  footer .wrap img {
-    width: min(78%, 340px);
+  .boss-watch {
+    width: min(84%, 360px);
     justify-self: center;
   }
   .email {

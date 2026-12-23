@@ -15,6 +15,7 @@ import {
 import { projects } from "./projects";
 import Crew from "./Crew";
 import Voyage from "./Voyage";
+import BossWatch from "./BossWatch";
 import Reel, { Film } from "./Reel";
 import ProjectDialog, { imagePath, useProject } from "./ProjectDialog";
 import Monogram from "./Monogram";
@@ -493,7 +494,7 @@ function Contact() {
             </a>
           </div>
         </div>
-        <img src="/film/boss-cutout.webp" alt="" width="1098" height="1370" loading="lazy" />
+        <BossWatch />
       </div>
     </footer>
   );
@@ -523,33 +524,86 @@ export default function App() {
         <Work blocked={!!active} />
         <Archive />
         <section id="experience" className="wrap" aria-labelledby="background">
-          <div className="arrive">
+          <div className="pitch arrive">
             <h2 id="background">
               Experience<em>.</em>
             </h2>
+            <p>
+              I take AI products from first idea to live software, and I own the product, design and engineering
+              decisions along the way.
+            </p>
             <External href={resume}>View resume</External>
           </div>
           <ol>
             <li className="arrive">
               <span className="mono">2025 to now</span>
-              <h3>AI and full-stack products</h3>
+              <h3>AI products, from idea to live</h3>
               <p>
-                Eleven products, built solo. I direct Claude Code, Codex and Cursor the way a lead directs a
-                team. I set the spec, make the design calls and test the results.
+                Eleven products, built solo. I direct Claude Code and Codex the way a lead directs a team: I set the
+                spec, make the design calls and test what comes back.
               </p>
+              <ul>
+                <li>
+                  <b>BOSS</b> Launched a voice agent with speech running on the server’s own CPU, token use tracked on
+                  every call and a self-test at startup.
+                </li>
+                <li>
+                  <b>Ship & Commit</b> Designed an AI reviewer that has to prove its verdict. Weak or unverified evidence
+                  never counts as an approval.
+                </li>
+                <li>
+                  <b>Nightcrew</b> Put people and AI agents on the same team through an API and MCP, with permissions each
+                  member controls.
+                </li>
+                <li>
+                  <b>Vesta</b> Built a real-time 3D world where the server decides movement, combat and loot, so every win
+                  has to be earned.
+                </li>
+              </ul>
             </li>
             <li className="arrive">
               <span className="mono">2019 to now</span>
-              <h3>Freelance web design and development</h3>
+              <h3>Freelance web designer and developer</h3>
               <p>
-                Built the Frugal MacDoogal retail site and fixed playback problems on LGO Hospitality’s
-                restaurant sites.
+                Seven years of leading client projects from the first conversation to launch. I define the requirements,
+                present the design options, run the revisions and deliver.
               </p>
+              <ul>
+                <li>
+                  <b>Frugal MacDoogal</b> Took the retail website from client brief to launch.
+                </li>
+                <li>
+                  <b>LGO Hospitality</b> Diagnosed playback problems across its restaurant sites by comparing how they
+                  behaved on different devices.
+                </li>
+              </ul>
+            </li>
+            <li className="arrive">
+              <span className="mono">What I work with</span>
+              <dl>
+                <div>
+                  <dt>AI systems</dt>
+                  <dd>
+                    LLM agents, structured outputs, prompt-injection defenses, MCP, voice, local models, OpenAI and
+                    Anthropic APIs
+                  </dd>
+                </div>
+                <div>
+                  <dt>Stack</dt>
+                  <dd>
+                    TypeScript, Node.js, React, Next.js, Three.js, PostgreSQL, SQLite, Docker, Railway, Vercel
+                  </dd>
+                </div>
+                <div>
+                  <dt>Languages</dt>
+                  <dd>English and Spanish</dd>
+                </div>
+              </dl>
             </li>
             <li className="arrive">
               <span className="mono">2018</span>
-              <h3>Bachelor’s in Visual Communications</h3>
-              <p>Southern Illinois University Carbondale.</p>
+              <h3>Bachelor’s degree, Visual Communications</h3>
+              <p>Southern Illinois University Carbondale</p>
             </li>
           </ol>
         </section>

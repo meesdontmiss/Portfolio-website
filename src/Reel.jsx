@@ -1,7 +1,13 @@
 import React, { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Maximize, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { films } from "./films";
+import { loadFilm } from "./loadFilm";
 import { projects } from "./projects";
+
+// The site answers on both names. Streaming films from the other one keeps them off the page's connection.
+const site = "misaeldejesus.xyz";
+const mirror =
+  location.hostname === site ? "https://www." + site : location.hostname === "www." + site ? "https://" + site : "";
 
 const clock = (t) => Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0");
 
@@ -18,8 +24,8 @@ export function Film({ id, name, label, reel = false, sound = true, blocked }) {
   const path = (reel ? "/reel/" : "/film/") + id;
   // The light 720p file plays in the page. Full screen switches to the 1080p master.
   const [full, setFull] = useState(() => !reel && innerWidth > 900);
+  const [src, setSrc] = useState();
   const resume = useRef(null);
-  const retries = useRef(0);
   const [reduced, setReduced] = useState(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
   useEffect(() => {
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -60,30 +66,47 @@ export function Film({ id, name, label, reel = false, sound = true, blocked }) {
       el.pause();
     };
   }, []);
+  const file = path + (full ? "" : "-sm") + ".mp4";
+  // Swap in a fully downloaded copy and carry on from the same moment.
+  function replace() {
+    loadFilm(file, true).then((next) => {
+      const el = video.current;
+      if (!el || el.currentSrc === next) return;
+      if (el.currentTime) resume.current = { time: el.currentTime, play: !el.paused, muted: el.muted };
+      setSrc(next);
+    });
+  }
+  useEffect(() => {
+    if (!near) return;
+    if (src) replace();
+    else setSrc(mirror + file);
+  }, [near, file]);
+  useEffect(() => {
+    if (!visible || blocked || !src || src.startsWith("blob:")) return;
+    // Rescue a stream that has gone quiet.
+    let quiet = 0;
+    let last = -1;
+    const timer = setInterval(() => {
+      const el = video.current;
+      const loaded = el.buffered.length ? el.buffered.end(el.buffered.length - 1) : 0;
+      quiet = el.readyState < 3 && loaded === last ? quiet + 1 : 0;
+      last = loaded;
+      if (quiet < 3) return;
+      clearInterval(timer);
+      replace();
+    }, 700);
+    return () => clearInterval(timer);
+  }, [visible, blocked, src]);
   useEffect(() => {
     const el = video.current;
     if (!visible || blocked) {
       el.pause();
       el.muted = true;
       setMuted(true);
-    } else if (near && (manual ?? !reduced)) {
+    } else if (src && (manual ?? !reduced)) {
       el.play().catch(() => {});
     } else el.pause();
-  }, [near, visible, blocked, reduced, manual]);
-
-  // A dropped connection leaves a video dead until it is loaded again.
-  function retry() {
-    const el = video.current;
-    if (!near || retries.current >= 4) return;
-    retries.current++;
-    if (el.currentTime && !resume.current)
-      resume.current = { time: el.currentTime, play: visible && !blocked && (manual ?? !reduced), muted: el.muted };
-    setTimeout(() => {
-      if (!video.current) return;
-      el.load();
-      if (visible && !blocked && (manual ?? !reduced)) el.play().catch(() => {});
-    }, 800 * retries.current);
-  }
+  }, [src, visible, blocked, reduced, manual]);
 
   function toggle() {
     const el = video.current;
@@ -108,8 +131,6 @@ export function Film({ id, name, label, reel = false, sound = true, blocked }) {
   function expand() {
     if (document.fullscreenElement) document.exitFullscreen();
     else if (frame.current.requestFullscreen) {
-      const el = video.current;
-      if (!full && near) resume.current = { time: el.currentTime, play: !el.paused, muted: el.muted };
       setFull(true);
       frame.current.requestFullscreen().catch(() => {});
     }
@@ -119,18 +140,17 @@ export function Film({ id, name, label, reel = false, sound = true, blocked }) {
     <div className={"film " + id + "-film"} ref={frame}>
       <video
         ref={video}
-        src={near ? path + (full ? "" : "-sm") + ".mp4" : undefined}
+        src={src}
         poster={near ? path + ".webp" : undefined}
         muted={muted}
         playsInline
         loop
         preload={visible ? "auto" : near ? "metadata" : "none"}
         aria-label={label}
-        onError={retry}
-        onPlaying={() => {
-          retries.current = 0;
-          setPlaying(true);
+        onError={() => {
+          if (src && !src.startsWith("blob:")) replace();
         }}
+        onPlaying={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onLoadedMetadata={(e) => {
           const el = e.target;

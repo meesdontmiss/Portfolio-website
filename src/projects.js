@@ -90,19 +90,22 @@ export const projects = [
   },
   {
     id: "horizon",
-    line: "An agency site that takes visitors from the work to a finished brief.",
+    line: "A marketing agency site where every campaign gets a world of its own.",
     name: "Horizon",
     fullName: "Horizon Media Group",
     type: "Marketing agency",
-    headline: "From campaign gallery to client brief",
+    headline: "Four campaigns, four different worlds",
     summary:
-      "Horizon Media Group showcases branding, film and web projects. Prospective clients can browse campaigns, select services and send the agency a brief with their goals and budget.",
+      "Horizon Media Group brings marketing and media under one roof. The site opens on four concept campaigns, each with its own type, color and layout, then takes visitors from services to a project brief.",
     detail:
-      "I built a gallery that scrolls sideways on desktop and supports swipes on mobile. The inquiry form saves each brief to the team’s private inbox before sending an email alert, so a missed email doesn’t lose the request.",
+      "I designed a sportswear launch, a coastal resort, a record release and an eyewear campaign to show the agency’s range. Visitors can flip through postcards, switch a record sleeve to a concert poster and preview each service in place. The inquiry form saves every brief to the team’s private inbox before it sends an email alert, so a missed email doesn’t lose the request.",
     tools: "JavaScript, Node.js, PostgreSQL",
-    alt: "Horizon Media Group homepage with an animated sunset",
+    url: "https://horizonmediagroup.up.railway.app/",
+    alt: "Horizon Media Group homepage with the line Marketing and media under one roof beside a sportswear portrait",
     gallery: [
-      ["horizon-work", "Horizontal gallery of selected work"],
+      ["horizon-sole", "Casa Sole, a hospitality concept told in postcards"],
+      ["horizon-afterimage", "Afterimage, a music concept with a record sleeve"],
+      ["horizon-services", "Services with a live preview of a social ad"],
       ["horizon-inquiry", "Project brief with service and budget options"],
     ],
   },

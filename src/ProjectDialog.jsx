@@ -6,13 +6,7 @@ import { projects } from "./projects";
 export const imagePath = (id) => "/work/" + id + ".webp";
 const matchProject = () => projects.find((p) => location.hash === "#project-" + p.id);
 const ratio = (id) =>
-  id.startsWith("horizon")
-    ? "1440/936"
-    : id.startsWith("shipcommit")
-      ? "16/9"
-      : id === "goodneighbor"
-        ? "1440/1100"
-        : "8/5";
+  id.startsWith("shipcommit") ? "16/9" : id === "goodneighbor" ? "1440/1100" : "8/5";
 
 // Keep the page mounted, including the current scene, playback and control state.
 export function useProject() {
