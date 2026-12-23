@@ -90,8 +90,20 @@ function Gameplay() {
       if (!entry.isIntersecting) video.current.pause();
       else if (!stopped.current) video.current.play().catch(() => {});
     });
+    const early = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        video.current.preload = "auto";
+        early.disconnect();
+      },
+      { rootMargin: "200% 0px" },
+    );
     observer.observe(video.current);
-    return () => observer.disconnect();
+    early.observe(video.current);
+    return () => {
+      observer.disconnect();
+      early.disconnect();
+    };
   }, []);
   function toggle() {
     stopped.current = !paused;
