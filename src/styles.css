@@ -754,6 +754,11 @@ dialog[open] {
     grid-column: 1 / -1;
   }
 }
+@media (max-width: 350px) {
+  nav a:last-child {
+    display: none;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
