@@ -19,6 +19,7 @@ export function Film({ id, name, label, reel = false, sound = true, blocked }) {
   // The light 720p file plays in the page. Full screen switches to the 1080p master.
   const [full, setFull] = useState(() => !reel && innerWidth > 900);
   const resume = useRef(null);
+  const retries = useRef(0);
   const [reduced, setReduced] = useState(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
   useEffect(() => {
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -70,6 +71,20 @@ export function Film({ id, name, label, reel = false, sound = true, blocked }) {
     } else el.pause();
   }, [near, visible, blocked, reduced, manual]);
 
+  // A dropped connection leaves a video dead until it is loaded again.
+  function retry() {
+    const el = video.current;
+    if (!near || retries.current >= 4) return;
+    retries.current++;
+    if (el.currentTime && !resume.current)
+      resume.current = { time: el.currentTime, play: visible && !blocked && (manual ?? !reduced), muted: el.muted };
+    setTimeout(() => {
+      if (!video.current) return;
+      el.load();
+      if (visible && !blocked && (manual ?? !reduced)) el.play().catch(() => {});
+    }, 800 * retries.current);
+  }
+
   function toggle() {
     const el = video.current;
     setManual(el.paused);
@@ -111,7 +126,11 @@ export function Film({ id, name, label, reel = false, sound = true, blocked }) {
         loop
         preload={visible ? "auto" : near ? "metadata" : "none"}
         aria-label={label}
-        onPlaying={() => setPlaying(true)}
+        onError={retry}
+        onPlaying={() => {
+          retries.current = 0;
+          setPlaying(true);
+        }}
         onPause={() => setPlaying(false)}
         onLoadedMetadata={(e) => {
           const el = e.target;
