@@ -20,7 +20,7 @@ export default function BossWatch() {
       if (!head || !visible) return;
       const r = figure.current.getBoundingClientRect();
       const x = point.x - (r.left + r.width / 2);
-      const y = point.y - (r.top + r.height * 0.27);
+      const y = point.y - (r.top + r.height * 0.255);
       // The full turn is reached by the far edge of the screen on either side.
       head.look(clamp(x / Math.max(320, innerWidth * 0.55)), clamp(y / Math.max(260, innerHeight * 0.6)));
     }
@@ -85,7 +85,7 @@ export default function BossWatch() {
   }, []);
   return (
     <div className="boss-watch" ref={figure} data-live={live} aria-hidden="true">
-      <img src={live ? "/film/boss-body.webp" : "/film/boss-front.webp"} width="1008" height="1144" alt="" loading="lazy" />
+      <img src={live ? "/film/boss-desk.webp" : "/film/boss-desk-front.webp"} width="1008" height="1208" alt="" loading="lazy" />
       <canvas ref={canvas} />
     </div>
   );
