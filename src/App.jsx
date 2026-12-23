@@ -222,7 +222,10 @@ export default function App() {
             <li>
               <span>2025 to now</span>
               <h3>AI and full-stack products</h3>
-              <p>Voice, coding and evidence-checking agents, from the model call to the interface.</p>
+              <p>
+                Nine products, built solo. I direct Claude Code, Codex and Cursor the way a lead directs a team: I
+                set the spec, make the design calls and test what comes back.
+              </p>
             </li>
             <li>
               <span>2019 to now</span>
