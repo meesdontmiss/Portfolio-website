@@ -31,21 +31,21 @@ export function Title({ children }) {
 }
 
 const examples = [
+  ["boss", "Hearing and answering", "At startup the server speaks a test phrase, transcribes it and checks for the expected words."],
+  ["nightshift", "Running untrusted code", "Code written by the model runs in a WebAssembly sandbox with memory and instruction limits. A second process repeats every check that passes."],
+  ["shipcommit", "Saying “uncertain”", "The agent must cite its sources. Weak evidence or a low confidence score can’t turn into an approval."],
   ["foundry", "Publishing a game", "Studios submit a store page for review and specify how to divide sales revenue among contributors."],
   ["goodneighbor", "Splitting a donation", "If a neighbor requests six towels and accepts an offer of two, the system reserves those two and leaves room for four more."],
-  ["satforge", "Mining costs", "The public ledger shows how much Bitcoin went toward renting mining power and how much the pool credited."],
-  ["arbor", "Checking a token", "The browser checks the token’s address and artwork against the creator’s signature, even if another token uses the same name."],
-  ["equityfi", "Tracking rewards", "The dashboard separates a holder’s SPYon rewards from transactions across the entire Solana network."],
 ];
 
 // Abstract pixel diagrams of each project's core interaction.
 function Diagram({ index }) {
   const paths = [
+    ["M-30 -6V6 M-18 -16V16", "M-6 -27V27 M6 -19V19", "M18 -11V11 M30 -5V5"],
+    ["M-12 -24 -34 0 -12 24", "M12 -24 34 0 12 24", "M7 -27 -7 27"],
+    ["M-30 -24H8 M-30 -8H-4", "M-30 8H-10 M-30 24H-6", "M4 12 14 22 32 -4"],
     ["M-30 15 0 0 30 15 0 30Z", "M-30 0 0 -15 30 0 0 15Z", "M-30 -15 0 -30 30 -15 0 0Z"],
     ["M-28 0V-25H-3V0Z","M3 0V-25H28V0Z", "M-11 17 -2 26 16 8"],
-    ["M-30 -24H30 M-30 -12H14", "M-30 0H30 M-30 12H14","M-30 24H30"],
-    ["M0 29V7M-20 -10V7H20V-10","M-30 -24V-10H-10V-24","M10 -24V-10H30V-24"],
-    ["M-24 24V4 M-12 24V-9", "M0 24V-23 M12 24V3", "M24 24V-16"],
   ];
   return (
     <svg viewBox="-45 -42 90 84" aria-hidden="true" className="diagram">

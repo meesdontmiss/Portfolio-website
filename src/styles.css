@@ -846,6 +846,15 @@ h3 {
 .project-screen:hover img {
   transform: rotate(0deg) scale(1.03);
 }
+.project-screen.boss {
+  background: #7b4a34;
+}
+.project-screen.nightshift {
+  background: #2c3f7a;
+}
+.project-screen.shipcommit {
+  background: #9c8f78;
+}
 .project-screen.goodneighbor {
   background: #498776;
 }
@@ -1252,6 +1261,9 @@ figcaption {
   }
   .brands {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .brand:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
   .brand {
     font-size: clamp(16px, 4.4vw, 24px);

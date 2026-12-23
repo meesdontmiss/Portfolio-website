@@ -14,7 +14,7 @@ import { projects } from "./projects";
 import { Title, Engineering, CopyEmail } from "./Details";
 
 const email = "dejesusmisael95@gmail.com";
-const resume = "/resume/Misael_De_Jesus_Full_Stack_Web_Engineer.pdf";
+const resume = "/resume/Misael_De_Jesus_AI_Engineer.pdf";
 const featured = projects[0];
 const imagePath = (id) => "/work/" + id + ".webp";
 const matchProject = () =>
@@ -644,13 +644,13 @@ export default function App() {
                 <span>Misael De Jesus.</span>
               </span>{" "}
               <span className="line">
-                <span>Full-stack engineer.</span>
+                <span>AI &amp; full-stack engineer.</span>
               </span>
             </h1>
             <p>
-              Chicago, IL<br />React, TypeScript, Node.js &amp; PostgreSQL
+              Chicago, IL<br />LLM agents, voice AI, TypeScript &amp; Node.js
             </p>
-            <Action href="#about">View Foundry</Action>
+            <Action href="#about">Meet BOSS</Action>
           </div>
           <Monogram />
         </section>
@@ -659,15 +659,15 @@ export default function App() {
             <div className="lead-info">
               <span className="label">Featured project / {featured.type}</span>
               <Title>{featured.name}</Title>
-              <RevealText>Play indie games in your browser. Developers can submit a game, design its cover and set each contributor’s share of sales.</RevealText>
+              <RevealText>Talk to an AI character in your browser. He listens, thinks and answers out loud, with speech models running on an ordinary server.</RevealText>
               <div className="lead-links">
                 <a className="outline" href={featured.url} target="_blank" rel="noreferrer">
-                  Visit Foundry <ArrowUpRight size={16} />
+                  Talk to BOSS <ArrowUpRight size={16} />
                 </a>
-                <a href="#project-foundry">Case study <ArrowRight size={16} /></a>
+                <a href="#project-boss">Case study <ArrowRight size={16} /></a>
               </div>
             </div>
-            <a href={featured.url} target="_blank" rel="noreferrer" className="lead-screen" aria-label="Open the Foundry store">
+            <a href={featured.url} target="_blank" rel="noreferrer" className="lead-screen" aria-label="Open BOSS">
               <img src={imagePath(featured.id)} alt={featured.alt} />
             </a>
           </section>
@@ -684,10 +684,10 @@ export default function App() {
             <div className="roles">
               <article>
                 <span className="label">Independent software projects</span>
-                <h3>Full-stack development</h3>
+                <h3>AI and full-stack development</h3>
                 <p>
-                  Developer tools, API integrations, transaction reporting and
-                  data import workflows.
+                  Voice, coding and evidence-checking agents, sandboxing,
+                  API integrations and transaction reporting.
                 </p>
               </article>
               <article>

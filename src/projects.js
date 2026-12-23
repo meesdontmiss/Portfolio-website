@@ -1,4 +1,7 @@
 import {
+  AudioLines,
+  MoonStar,
+  SearchCheck,
   Sunset,
   Boxes,
   Cpu,
@@ -8,6 +11,48 @@ import {
 } from "lucide-react";
 
 export const projects = [
+  {
+    id: "boss",
+    name: "BOSS",
+    Icon: AudioLines,
+    type: "Live voice agent",
+    headline: "An AI you can talk to.",
+    summary:
+      "BOSS is a voice character in a 3D office. Talk to him in your browser and he answers out loud, in character.",
+    detail:
+      "Whisper transcribes the visitor, OpenAI’s Responses API writes the reply and Kokoro speaks it. Both speech models run on the server’s CPU. The server records the tokens used by each model call. At startup it generates a reply, speaks a test phrase and transcribes it back to check that voice works.",
+    tools: "OpenAI Responses API, Whisper, Kokoro, Node.js, SQLite, Three.js",
+    url: "https://bossceo.xyz/",
+    alt: "BOSS, a voice character seated in a 3D office",
+  },
+  {
+    id: "nightshift",
+    name: "Nightshift",
+    Icon: MoonStar,
+    type: "Coding agent",
+    headline: "An agent that tests its own code.",
+    summary:
+      "Give Nightshift a JavaScript task and a few examples. A self-hosted model writes the function, runs it against the examples and revises failed attempts, up to three rounds.",
+    detail:
+      "Qwen2.5-Coder runs inside the app, so there is no outside model API. Generated code runs in a QuickJS WebAssembly sandbox with memory and instruction limits, in a process with no app credentials. A second process repeats the checks that pass. The agent is one part of a larger tool for funding GitHub projects on Solana.",
+    tools: "Qwen2.5-Coder, node-llama-cpp, QuickJS, Node.js, PostgreSQL",
+    url: "https://nightshift-production-b7d1f7e4.up.railway.app/agents",
+    alt: "Nightshift page for assigning a coding task to the agent",
+  },
+  {
+    id: "shipcommit",
+    name: "Ship & Commit",
+    Icon: SearchCheck,
+    type: "Evidence-checking agent",
+    headline: "Did the project do what it promised?",
+    summary:
+      "Creators lock their token fees behind milestones. An AI agent gathers evidence from GitHub, the web and the Solana blockchain, then judges whether each goal was met.",
+    detail:
+      "The agent returns structured JSON with a confidence score and cited sources. I kept untrusted page text separate from its instructions to resist prompt injection. If confidence is low or the evidence can’t be verified, the answer is “uncertain” instead of an approval.",
+    tools: "Anthropic and OpenAI-compatible models, Next.js, TypeScript, PostgreSQL",
+    url: "https://shipandcommit.xyz/",
+    alt: "Ship & Commit homepage",
+  },
   {
     id: "foundry",
     name: "Foundry",
@@ -34,6 +79,24 @@ export const projects = [
       "I combined four organizations’ wish lists into one searchable catalog. Neighbors can also post their own requests, split a donation across several people and arrange handoffs privately.",
     tools: "JavaScript, Node.js, SQLite",
     alt: "Goodneighbor directory of requested household essentials",
+  },
+  {
+    id: "horizon",
+    name: "Horizon",
+    fullName: "Horizon Media Group",
+    Icon: Sunset,
+    type: "Marketing agency",
+    headline: "From campaign gallery to client brief.",
+    summary:
+      "Horizon Media Group showcases branding, film and web projects. Prospective clients can browse campaigns, select services and send the agency a brief with their goals and budget.",
+    detail:
+      "I built a gallery that scrolls sideways on desktop and supports swipes on mobile. The inquiry form saves each brief to the team’s private inbox before sending an email alert, so a missed email doesn’t lose the request.",
+    tools: "JavaScript, Node.js, PostgreSQL",
+    alt: "Horizon Media Group homepage with an animated sunset",
+    gallery: [
+      ["horizon-work", "Horizontal gallery of selected work"],
+      ["horizon-inquiry", "Project brief with service and budget options"],
+    ],
   },
   {
     id: "satforge",
@@ -79,23 +142,5 @@ export const projects = [
     tools: "Next.js, TypeScript, Solana",
     url: "https://equityfi.live/",
     alt: "EquityFi dashboard with network activity and a withdrawals-only status",
-  },
-  {
-    id: "horizon",
-    name: "Horizon",
-    fullName: "Horizon Media Group",
-    Icon: Sunset,
-    type: "Marketing agency",
-    headline: "From campaign gallery to client brief.",
-    summary:
-      "Horizon Media Group showcases branding, film and web projects. Prospective clients can browse campaigns, select services and send the agency a brief with their goals and budget.",
-    detail:
-      "I built a gallery that scrolls sideways on desktop and supports swipes on mobile. The inquiry form saves each brief to the team’s private inbox before sending an email alert, so a missed email doesn’t lose the request.",
-    tools: "JavaScript, Node.js, PostgreSQL",
-    alt: "Horizon Media Group homepage with an animated sunset",
-    gallery: [
-      ["horizon-work", "Horizontal gallery of selected work"],
-      ["horizon-inquiry", "Project brief with service and budget options"],
-    ],
   },
 ];
