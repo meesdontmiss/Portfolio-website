@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 56" fill="#ff531b">
+  <title>Nightcrew — night owl</title>
+  <path d="M16 6Q32-3 48 6L32 13Z"/>
+  <path id="wing" fill-rule="evenodd" d="M0 2 30 16v23Q15 49 7 35Q3 28 6 17ZM10 19Q11 37 27 31L26 26Z"/>
+  <use href="#wing" transform="translate(64) scale(-1 1)"/>
+  <path d="M16 21a5 5 0 1 0 9 4ZM48 21a5 5 0 1 1-9 4ZM24 46l8-5 8 5-8 10Z"/>
+</svg>

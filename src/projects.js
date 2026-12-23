@@ -7,7 +7,7 @@ export const projects = [
     summary:
       "BOSS is a voice character in a 3D office. Talk to him in your browser and he answers out loud, in character.",
     detail:
-      "Whisper transcribes the visitor, OpenAI’s Responses API writes the reply and Kokoro speaks it. Both speech models run on the server’s CPU. The server records the tokens used by each model call. At startup it generates a reply, speaks a test phrase and transcribes it back to check that voice works.",
+      "Whisper transcribes the visitor, OpenAI’s Responses API writes the reply and Kokoro speaks it. Both speech models run on the server’s CPU. The server records the tokens used by each model call. At startup it generates a reply, speaks a short phrase and transcribes it back to check that voice works.",
     tools: "OpenAI Responses API, Whisper, Kokoro, Node.js, SQLite, Three.js",
     url: "https://bossceo.xyz/",
     alt: "BOSS, a voice character seated in a 3D office",
@@ -23,7 +23,7 @@ export const projects = [
       "Qwen2.5-Coder runs inside the app, so there is no outside model API. Generated code runs in a QuickJS WebAssembly sandbox with memory and instruction limits, in a process with no app credentials. A second process repeats the checks that pass. The agent is one part of a larger tool for funding GitHub projects on Solana.",
     tools: "Qwen2.5-Coder, node-llama-cpp, QuickJS, Node.js, PostgreSQL",
     url: "https://nightshift-production-b7d1f7e4.up.railway.app/agents",
-    alt: "A Nightshift run showing the first attempt, with one failed check and one passed",
+    alt: "A recorded Nightshift run showing one failed check and one passed check from the first attempt",
   },
   {
     id: "shipcommit",
@@ -44,7 +44,7 @@ export const projects = [
     type: "Web3 game",
     headline: "It starts as a yield game. Then you go outside",
     summary:
-      "You run a small investment fund from an isometric office: open desks, upgrade them and climb the leaderboard. Walk out the door and it becomes a survival game, with timber to cut, gear to craft, creatures, rival players and a pack you lose if you die.",
+      "You run a small investment fund from an isometric office. Open desks, upgrade them and climb the leaderboard. Walk out the door and it becomes a survival game, with timber to cut, gear to craft, creatures, rival players and a pack you lose if you die.",
     detail:
       "The world is a real-time 3D scene in the browser, and its models are built in code. The server decides movement, combat reach and loot from its own records, so a player can’t fake a position to grab something. Nineteen residents say stranger things as you level up. The game settles purchases on Robinhood Chain without custom contracts. This version has no token, so nobody needs a wallet to play.",
     tools: "Three.js, React Three Fiber, Next.js, TypeScript, SQLite",

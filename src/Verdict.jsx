@@ -30,8 +30,19 @@ export default function Verdict() {
       }[verdict];
 
   return (
-    <div className="verdict">
+    <div className="verdict" data-verdict={verdict} data-art="">
       <output className="verdict-result" data-verdict={verdict}>
+        <svg aria-hidden="true" viewBox="0 0 90 90" key={verdict}>
+          <path
+            d={
+              verdict === "delivered"
+                ? "M9 48 33 72 81 18"
+                : verdict === "uncertain"
+                  ? "M13 36H77 M13 55H77"
+                  : "M17 17 73 73M17 73 73 17"
+            }
+          />
+        </svg>
         <strong>{answers.find(([id]) => id === verdict)[1]}</strong>
         <span>{reason}</span>
       </output>
@@ -41,12 +52,7 @@ export default function Verdict() {
           <div className="choices">
             {answers.map(([id, label]) => (
               <label key={id}>
-                <input
-                  type="radio"
-                  name="answer"
-                  checked={answer === id}
-                  onChange={() => setAnswer(id)}
-                />
+                <input type="radio" name="answer" checked={answer === id} onChange={() => setAnswer(id)} />
                 <span>{label}</span>
               </label>
             ))}
