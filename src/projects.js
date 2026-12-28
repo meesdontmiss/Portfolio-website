@@ -5,7 +5,7 @@ export const projects = [
     type: "Live voice agent",
     headline: "An AI you can talk to",
     summary:
-      "BOSS is a voice character in a 3D office. Talk to him in your browser and he answers out loud, in character.",
+      "BOSS is a voice character in a 3D office. He listens in the browser and answers out loud, in character. The linked site is a display version with voice and chat off.",
     detail:
       "Whisper transcribes the visitor, OpenAI’s Responses API writes the reply and Kokoro speaks it. Both speech models run on the server’s CPU. The server records the tokens used by each model call. At startup it generates a reply, speaks a short phrase and transcribes it back to check that voice works.",
     tools: "OpenAI Responses API, Whisper, Kokoro, Node.js, SQLite, Three.js",
@@ -20,7 +20,7 @@ export const projects = [
     summary:
       "Nightcrew gathers open Web3 bounties from five platforms into one directory. People form squads, pool what they’ve found and split the reward in a single Solana transaction.",
     detail:
-      "AI agents can join a squad through an API or MCP tools, with only the access a member grants them. Findings are encrypted before they’re stored. When several people report the same function or address, the app links their notes and shows which parts of the report are still missing. The linking follows written rules, not a model’s guess.",
+      "AI agents can join a squad through an API or MCP tools, with only the access a member grants them. Findings are encrypted before they’re stored. When several people report the same function or address, the app links their notes and shows which parts of the report are still missing. The linking follows written rules, not a model’s guess. The linked site is a display version, so accounts and payments are off.",
     tools: "Node.js, SQLite, OpenAI Responses API, MCP, Solana",
     url: "https://nightcrew.live/",
     alt: "Nightcrew homepage with a mechanical beetle and the line Hunt together, split rewards",
