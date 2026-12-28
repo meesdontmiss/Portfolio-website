@@ -70,9 +70,9 @@ export const projects = [
     summary:
       "Foundry lets players try free games in their browser and save them to a personal library. Studios submit games for review and set revenue shares for their team.",
     detail:
-      "I built the publishing workflow so a studio can prepare a store page, design collectible case artwork and track its submission. Games stay private until approval.",
+      "I built the publishing workflow so a studio can prepare a store page, design collectible case artwork and track its submission. Games stay private until approval. The linked site is a display version with playable games; accounts and publishing are off.",
     tools: "React, Next.js, TypeScript, PostgreSQL",
-    url: "https://foundry-production-b51a.up.railway.app/",
+    url: "https://foundry-games.vercel.app/",
     alt: "Foundry storefront with featured game, release feed, and game shelf",
   },
   {
@@ -98,9 +98,9 @@ export const projects = [
     summary:
       "Horizon Media Group brings marketing and media under one roof. The site opens on four concept campaigns, each with its own type, color and layout, then takes visitors from services to a project brief.",
     detail:
-      "I designed a sportswear launch, a coastal resort, a record release and an eyewear campaign to show the agency’s range. Visitors can flip through postcards, switch a record sleeve to a concert poster and preview each service in place. The inquiry form saves every brief to the team’s private inbox before it sends an email alert, so a missed email doesn’t lose the request.",
+      "I designed a sportswear launch, a coastal resort, a record release and an eyewear campaign to show the agency’s range. Visitors can flip through postcards, switch a record sleeve to a concert poster and preview each service in place. The inquiry form saves every brief to the team’s private inbox before it sends an email alert, so a missed email doesn’t lose the request. The form is off on the linked display version.",
     tools: "JavaScript, Node.js, PostgreSQL",
-    url: "https://horizonmediagroup.up.railway.app/",
+    url: "https://horizonmediagroup.vercel.app/",
     alt: "Horizon Media Group homepage with the line Marketing and media under one roof beside a sportswear portrait",
     gallery: [
       ["horizon-sole", "Casa Sole, a hospitality concept told in postcards"],
@@ -163,9 +163,9 @@ export const projects = [
     summary:
       "Give Nightshift a JavaScript task and a few examples. A self-hosted model writes the function, runs it against the examples and revises failed attempts, up to three rounds.",
     detail:
-      "Qwen2.5-Coder runs inside the app, so there is no outside model API. Generated code runs in a QuickJS WebAssembly sandbox with memory and instruction limits, in a process with no app credentials. A second process repeats the checks that pass. The agent is one part of a larger tool for funding GitHub projects on Solana.",
+      "Qwen2.5-Coder runs inside the app, so there is no outside model API. Generated code runs in a QuickJS WebAssembly sandbox with memory and instruction limits, in a process with no app credentials. A second process repeats the checks that pass. The agent is one part of a larger tool for funding GitHub projects on Solana. The linked site is a display version, so new runs are off.",
     tools: "Qwen2.5-Coder, node-llama-cpp, QuickJS, Node.js, PostgreSQL",
-    url: "https://nightshift-production-b7d1f7e4.up.railway.app/agents",
+    url: "https://nightshift-agents-psi.vercel.app/agents",
     alt: "A recorded Nightshift run showing one failed check and one passed check from the first attempt",
   },
 ];
